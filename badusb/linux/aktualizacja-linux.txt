@@ -1,0 +1,117 @@
+REM Aktualizacja systemu Linux - Flipper Zero BadUSB
+REM Wygenerowano z linux_update.sh (2026-12-15)
+REM Wymaga: skrot Ctrl+Alt+T otwierajacy terminal, uklad klawiatury US / Polski (programisty)
+DELAY 1000
+CTRL-ALT t
+DELAY 2000
+STRING cat > ~/linux_update.sh <<'FLIPPER_EOF'
+ENTER
+STRING set -u
+ENTER
+STRING [ -r /etc/os-release ] && . /etc/os-release
+ENTER
+STRING echo "== Aktualizacja: ${PRETTY_NAME:-Linux} =="
+ENTER
+STRING bledy=0
+ENTER
+STRING krok() {
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> $*"
+ENTER
+STRING   "$@" || { echo "BLAD: $*"; bledy=$((bledy+1)); }
+ENTER
+STRING }
+ENTER
+STRING if [ -e /run/ostree-booted ] && command -v rpm-ostree >/dev/null; then
+ENTER
+STRING   krok rpm-ostree upgrade
+ENTER
+STRING elif command -v apt-get >/dev/null; then
+ENTER
+STRING   krok sudo apt-get update
+ENTER
+STRING   krok sudo apt-get -y full-upgrade
+ENTER
+STRING   krok sudo apt-get -y autoremove
+ENTER
+STRING elif command -v dnf >/dev/null; then
+ENTER
+STRING   krok sudo dnf -y upgrade --refresh
+ENTER
+STRING elif command -v pacman >/dev/null; then
+ENTER
+STRING   krok sudo pacman -Syu
+ENTER
+STRING elif command -v zypper >/dev/null; then
+ENTER
+STRING   krok sudo zypper --non-interactive refresh
+ENTER
+STRING   case "${ID:-}" in
+ENTER
+STRING     *tumbleweed*|*slowroll*) krok sudo zypper --non-interactive dup ;;
+ENTER
+STRING     *) krok sudo zypper --non-interactive update ;;
+ENTER
+STRING   esac
+ENTER
+STRING elif command -v apk >/dev/null; then
+ENTER
+STRING   krok sudo apk update
+ENTER
+STRING   krok sudo apk upgrade
+ENTER
+STRING else
+ENTER
+STRING   echo "BLAD: nieznany menedzer pakietow"
+ENTER
+STRING   bledy=$((bledy+1))
+ENTER
+STRING fi
+ENTER
+STRING if command -v flatpak >/dev/null; then
+ENTER
+STRING   krok flatpak update -y
+ENTER
+STRING fi
+ENTER
+STRING if command -v snap >/dev/null; then
+ENTER
+STRING   krok sudo snap refresh
+ENTER
+STRING fi
+ENTER
+STRING echo
+ENTER
+STRING k=$(uname -r)
+ENTER
+STRING if [ -f /var/run/reboot-required ]; then
+ENTER
+STRING   echo "UWAGA: wymagany restart systemu"
+ENTER
+STRING elif [ -d "/usr/lib/modules/$k" ] || [ -d "/lib/modules/$k" ]; then
+ENTER
+STRING   :
+ENTER
+STRING else
+ENTER
+STRING   echo "UWAGA: wymagany restart systemu (zaktualizowano jadro)"
+ENTER
+STRING fi
+ENTER
+STRING if [ "$bledy" -eq 0 ]; then
+ENTER
+STRING   echo "== Gotowe: system zaktualizowany =="
+ENTER
+STRING else
+ENTER
+STRING   echo "== Zakonczono z bledami: $bledy =="
+ENTER
+STRING fi
+ENTER
+STRING FLIPPER_EOF
+ENTER
+DELAY 300
+STRING clear; bash ~/linux_update.sh; rm -f ~/linux_update.sh
+ENTER
