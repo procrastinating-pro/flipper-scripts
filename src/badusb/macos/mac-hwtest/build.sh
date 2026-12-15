@@ -1,6 +1,6 @@
 #!/bin/bash
 # Generuje skrypt BadUSB dla Flipper Zero z mac_hwtest.sh.
-# Skrypt jest kompresowany (gzip) i kodowany base64 - Flipper wpisuje ok. 3x mniej
+# Skrypt jest kompresowany (gzip) i kodowany base64 - Flipper wpisuje ok. 2x mniej
 # znakow, bez problemow ze znakami specjalnymi, a suma SHA-256 wykrywa przeklamania.
 #
 # Uzycie: ./build.sh [opcje dla mac_hwtest.sh, domyslnie: -i]
