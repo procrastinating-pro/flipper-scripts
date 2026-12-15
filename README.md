@@ -19,6 +19,7 @@ src/               zrodla i generatory - NIE kopiowac na Flippera
   badusb/<system>/<nazwa>/
     build.sh       generuje plik w badusb/<system>/
     README.md      opis skryptu
+  badusb/windows/ps-payload.sh   wspolny generator dla skryptow PowerShell
 ```
 
 ## Instalacja na Flipperze
@@ -78,6 +79,22 @@ Pliki `.gitkeep` sa nieszkodliwe, ale tez nie sa potrzebne.
 4. Uklad klawiatury na komputerze docelowym musi pasowac do skryptu (patrz
    komentarze `REM` na poczatku pliku). W Bad USB mozna tez zmienic uklad
    klawiatury Flippera (strzalka w lewo / **Config** -> **Keyboard layout**).
+5. Nie dotykaj klawiatury ani myszy, dopoki Flipper nie skonczy wpisywania –
+   inaczej znaki trafia w inne miejsce. Najdluzej, kilka minut, wpisuja sie
+   skrypty diagnostyczne.
+
+### Wymagania na komputerze docelowym
+
+| System | Jak Flipper otwiera terminal | Uklad klawiatury | Uprawnienia |
+|---|---|---|---|
+| macOS | Spotlight (Cmd+Spacja) -> Terminal | ABC / U.S. / Polski Pro | aktualizacja prosi o haslo sudo – wpisujesz je sam |
+| Linux | Ctrl+Alt+T (w niektorych srodowiskach trzeba ustawic ten skrot) | US / Polski (programisty) | aktualizacja i czesc diagnostyki prosza o haslo sudo |
+| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja (i opcjonalnie diagnostyka) prosi o administratora oknem UAC – potwierdzasz sam |
+
+Dluzsze skrypty (diagnostyka) sa wpisywane jako skompresowane dane base64,
+zapisywane do pliku i uruchamiane dopiero po sprawdzeniu sumy SHA-256 – jesli
+przy wpisywaniu zgubi sie znak, skrypt sie nie uruchomi i wypisze blad.
+Krotkie skrypty (aktualizacja macOS i Linuxa) sa wpisywane zwyklym tekstem.
 
 ## Skrypty
 
@@ -104,6 +121,12 @@ Pliki w `badusb/` sa generowane ze zrodel w `src/`. Po zmianie zrodla:
 2. Skrypt generowany (np. dluzszy program wpisywany przez Flippera) – utworz
    `src/badusb/<system>/<nazwa>/` z plikiem `build.sh`, ktory zapisuje wynik
    do `badusb/<system>/`, i README.md z opisem.
+   - macOS / Linux, krotki skrypt: wzoruj sie na `linux-update` lub `mac-update`
+     (wpisywanie zwyklym tekstem; bez znaku `!` i tabulatorow).
+   - macOS / Linux, dlugi skrypt: wzoruj sie na `mac-hwtest` lub `linux-hwtest`
+     (gzip + base64 + suma SHA-256).
+   - Windows: w `build.sh` wywolaj `ps_payload` z `src/badusb/windows/ps-payload.sh`
+     (patrz `win-update/build.sh`). Skrypt `.ps1` musi byc w samym ASCII.
 3. Dopisz skrypt do tabeli powyzej (typ: BadUSB, Sub-GHz, NFC, Infrared, RFID, iButton).
 
 ## Uwaga
