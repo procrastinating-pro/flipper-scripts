@@ -1,0 +1,197 @@
+REM Sprzatanie systemu Linux - Flipper Zero BadUSB
+REM Wygenerowano z linux_cleanup.sh (2026-12-15)
+REM Wymaga: skrot Ctrl+Alt+T otwierajacy terminal, uklad klawiatury US / Polski (programisty)
+DELAY 1000
+CTRL-ALT t
+DELAY 2000
+STRING cat > ~/linux_cleanup.sh <<'FLIPPER_EOF'
+ENTER
+STRING set -u
+ENTER
+STRING [ -r /etc/os-release ] && . /etc/os-release
+ENTER
+STRING echo "== Sprzatanie: ${PRETTY_NAME:-Linux} =="
+ENTER
+STRING bledy=0
+ENTER
+STRING krok() {
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> $*"
+ENTER
+STRING   "$@" || { echo "BLAD: $*"; bledy=$((bledy+1)); }
+ENTER
+STRING }
+ENTER
+STRING wolne() { df -Pk "$1" 2>/dev/null | awk 'NR == 2 { print $4 }'; }
+ENTER
+STRING przed_root=$(wolne /)
+ENTER
+STRING przed_home=$(wolne "$HOME")
+ENTER
+STRING if [ -e /run/ostree-booted ] && command -v rpm-ostree >/dev/null; then
+ENTER
+STRING   krok rpm-ostree cleanup --base --repomd
+ENTER
+STRING elif command -v apt-get >/dev/null; then
+ENTER
+STRING   krok sudo apt-get -y autoremove --purge
+ENTER
+STRING   krok sudo apt-get clean
+ENTER
+STRING elif command -v dnf >/dev/null; then
+ENTER
+STRING   krok sudo dnf -y autoremove
+ENTER
+STRING   krok sudo dnf clean all
+ENTER
+STRING elif command -v pacman >/dev/null; then
+ENTER
+STRING   if command -v paccache >/dev/null; then
+ENTER
+STRING     krok sudo paccache -rk2
+ENTER
+STRING     krok sudo paccache -ruk0
+ENTER
+STRING   else
+ENTER
+STRING     krok sudo pacman -Sc --noconfirm
+ENTER
+STRING   fi
+ENTER
+STRING   sieroty=$(pacman -Qdtq 2>/dev/null | wc -l)
+ENTER
+STRING   if [ "$sieroty" -gt 0 ]; then
+ENTER
+STRING     echo "INFO: osierocone pakiety: $sieroty (sprawdz: pacman -Qdt, usun recznie: sudo pacman -Rns \$(pacman -Qdtq))"
+ENTER
+STRING   fi
+ENTER
+STRING elif command -v zypper >/dev/null; then
+ENTER
+STRING   krok sudo zypper --non-interactive clean --all
+ENTER
+STRING elif command -v apk >/dev/null; then
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> apk: brak cache do czyszczenia (pomijam)"
+ENTER
+STRING else
+ENTER
+STRING   echo "UWAGA: nieznany menedzer pakietow - pomijam"
+ENTER
+STRING fi
+ENTER
+STRING if command -v journalctl >/dev/null; then
+ENTER
+STRING   krok sudo journalctl --vacuum-time=4weeks --vacuum-size=500M
+ENTER
+STRING fi
+ENTER
+STRING if command -v flatpak >/dev/null; then
+ENTER
+STRING   krok flatpak uninstall --unused -y
+ENTER
+STRING fi
+ENTER
+STRING if command -v snap >/dev/null; then
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> stare wersje Snapow"
+ENTER
+STRING   snap list --all 2>/dev/null | awk '/disabled/ { print $1, $3 }' |
+ENTER
+STRING     while read -r nazwa wersja; do
+ENTER
+STRING       echo "   usuwam $nazwa (wersja $wersja)"
+ENTER
+STRING       sudo snap remove "$nazwa" --revision="$wersja" || echo "BLAD: snap remove $nazwa"
+ENTER
+STRING     done
+ENTER
+STRING fi
+ENTER
+STRING if [ -d "$HOME/.cache/thumbnails" ]; then
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> miniatury ($(du -sh "$HOME/.cache/thumbnails" 2>/dev/null | cut -f1))"
+ENTER
+STRING   rm -rf "$HOME/.cache/thumbnails"
+ENTER
+STRING fi
+ENTER
+STRING kosz="$HOME/.local/share/Trash"
+ENTER
+STRING if [ -d "$kosz/files" ] && [ -n "$(ls -A "$kosz/files" 2>/dev/null)" ]; then
+ENTER
+STRING   echo
+ENTER
+STRING   printf 'Oproznic kosz (%s)? Plikow nie da sie potem odzyskac. [t/N]: ' "$(du -sh "$kosz" 2>/dev/null | cut -f1)"
+ENTER
+STRING   read -r odp
+ENTER
+STRING   case "$odp" in
+ENTER
+STRING     [tTyY]*)
+ENTER
+STRING       if command -v gio >/dev/null; then
+ENTER
+STRING         krok gio trash --empty
+ENTER
+STRING       else
+ENTER
+STRING         krok find "$kosz/files" "$kosz/info" -mindepth 1 -delete
+ENTER
+STRING       fi
+ENTER
+STRING       ;;
+ENTER
+STRING     *) echo "Kosz pozostawiony" ;;
+ENTER
+STRING   esac
+ENTER
+STRING fi
+ENTER
+STRING po_root=$(wolne /)
+ENTER
+STRING po_home=$(wolne "$HOME")
+ENTER
+STRING echo
+ENTER
+STRING if [ -n "$przed_root" ] && [ -n "$po_root" ]; then
+ENTER
+STRING   echo "Zwolniono na /: $(( (po_root - przed_root) / 1024 )) MB (wolne: $(( po_root / 1024 )) MB)"
+ENTER
+STRING fi
+ENTER
+STRING home_mnt=$(df -P "$HOME" 2>/dev/null | awk 'NR == 2 { print $6 }')
+ENTER
+STRING if [ "$home_mnt" = "/" ]; then
+ENTER
+STRING   :
+ENTER
+STRING elif [ -n "$przed_home" ] && [ -n "$po_home" ]; then
+ENTER
+STRING   echo "Zwolniono w $HOME: $(( (po_home - przed_home) / 1024 )) MB (wolne: $(( po_home / 1024 )) MB)"
+ENTER
+STRING fi
+ENTER
+STRING if [ "$bledy" -eq 0 ]; then
+ENTER
+STRING   echo "== Gotowe: system posprzatany =="
+ENTER
+STRING else
+ENTER
+STRING   echo "== Zakonczono z bledami: $bledy =="
+ENTER
+STRING fi
+ENTER
+STRING FLIPPER_EOF
+ENTER
+DELAY 300
+STRING clear; bash ~/linux_cleanup.sh; rm -f ~/linux_cleanup.sh
+ENTER
