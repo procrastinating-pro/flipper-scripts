@@ -21,6 +21,64 @@ src/               zrodla i generatory - NIE kopiowac na Flippera
     README.md      opis skryptu
 ```
 
+## Instalacja na Flipperze
+
+Kopiujesz tylko foldery z plikami dla Flippera (`badusb/`, `subghz/`, `nfc/`,
+`infrared/`, `lfrfid/`, `ibutton/`). Zawartosc folderu trafia do folderu o tej
+samej nazwie w katalogu glownym karty SD, np.:
+
+```
+badusb/macos/diagnostyka-mac.txt  ->  SD:/badusb/macos/diagnostyka-mac.txt
+```
+
+Nie kopiuj `src/`, `build.sh` ani plikow `README.md` – Flipper ich nie uzywa.
+Pliki `.gitkeep` sa nieszkodliwe, ale tez nie sa potrzebne.
+
+### Sposob 1: qFlipper (przez USB)
+
+1. Zainstaluj qFlipper: <https://flipperzero.one/update>.
+2. Podlacz Flippera kablem USB (z transmisja danych) i uruchom qFlipper.
+3. Otworz zakladke **File manager** (ikona folderu) i wejdz w **SD Card**.
+4. Wejdz do docelowego folderu, np. `badusb`. Jesli brakuje podfolderu
+   (np. `macos`), utworz go: prawy przycisk -> **New folder**.
+5. Przeciagnij pliki z repo do okna qFlippera (albo prawy przycisk -> **Upload**).
+6. Przed uruchomieniem skryptu zamknij qFlipper albo odlacz kabel od komputera,
+   na ktorym byl uruchomiony – inaczej Bad USB moze nie przejac portu USB.
+
+### Sposob 2: karta microSD w czytniku
+
+1. Na Flipperze: **Settings -> Storage -> Unmount SD Card**, potem wyjmij karte
+   (albo po prostu wylacz Flippera przed wyjeciem).
+2. Wloz karte do czytnika w komputerze.
+3. Skopiuj foldery do katalogu glownego karty, **scalajac** je z istniejacymi
+   (nie zastepuj calych folderow – stracisz to, co juz jest na karcie).
+
+   Linux/macOS (podmien sciezke na punkt montowania karty):
+
+   ```bash
+   SD=/media/$USER/FLIPPER_SD     # macOS: SD=/Volumes/FLIPPER_SD
+   for d in badusb subghz nfc infrared lfrfid ibutton; do
+     rsync -av --exclude=.gitkeep "$d/" "$SD/$d/"
+   done
+   ```
+
+   Na macOS usun potem ukryte pliki `._*`, ktore Finder dopisuje na FAT/exFAT:
+
+   ```bash
+   dot_clean -m "$SD"
+   ```
+
+4. Odmontuj karte bezpiecznie, wloz ja z powrotem do Flippera i wlacz go.
+
+### Uruchamianie skryptu BadUSB
+
+1. Na Flipperze: **Menu -> Bad USB** (w niektorych firmware: **Apps -> Bad USB**).
+2. Wybierz plik, np. `macos/diagnostyka-mac.txt`.
+3. Podlacz Flippera do komputera docelowego i nacisnij **Run**.
+4. Uklad klawiatury na komputerze docelowym musi pasowac do skryptu (patrz
+   komentarze `REM` na poczatku pliku). W Bad USB mozna tez zmienic uklad
+   klawiatury Flippera (strzalka w lewo / **Config** -> **Keyboard layout**).
+
 ## Skrypty
 
 | Skrypt | System | Opis |
