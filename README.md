@@ -81,9 +81,9 @@ Pliki `.gitkeep` sa nieszkodliwe, ale tez nie sa potrzebne.
 
 ## Skrypty
 
-| Skrypt | System | Opis |
-|---|---|---|
-| [`badusb/macos/diagnostyka-mac.txt`](badusb/macos/diagnostyka-mac.txt) | macOS | Test podzespolow Maca zalezny od wykrytego sprzetu: CPU, RAM, dyski, bateria, Wi-Fi/siec, GPU, ekran, audio, kamera, klawiatura. [Opis](src/badusb/macos/mac-hwtest/README.md) |
+| Skrypt | Typ | System | Opis |
+|---|---|---|---|
+| [`badusb/macos/diagnostyka-mac.txt`](badusb/macos/diagnostyka-mac.txt) | BadUSB | macOS | Test podzespolow Maca zalezny od wykrytego sprzetu: CPU, RAM, dyski, bateria, Wi-Fi/siec, GPU, ekran, audio, kamera, klawiatura. [Opis](src/badusb/macos/mac-hwtest/README.md) |
 
 ## Budowanie
 
@@ -99,7 +99,7 @@ Pliki w `badusb/` sa generowane ze zrodel w `src/`. Po zmianie zrodla:
 2. Skrypt generowany (np. dluzszy program wpisywany przez Flippera) – utworz
    `src/badusb/<system>/<nazwa>/` z plikiem `build.sh`, ktory zapisuje wynik
    do `badusb/<system>/`, i README.md z opisem.
-3. Dopisz skrypt do tabeli powyzej.
+3. Dopisz skrypt do tabeli powyzej (typ: BadUSB, Sub-GHz, NFC, Infrared, RFID, iButton).
 
 ## Uwaga
 
