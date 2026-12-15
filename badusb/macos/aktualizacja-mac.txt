@@ -1,0 +1,181 @@
+REM Aktualizacja systemu macOS - Flipper Zero BadUSB
+REM Wygenerowano z mac_update.sh (2026-12-15)
+REM Uklad klawiatury na Macu: ABC / U.S. / Polski Pro
+DELAY 1000
+GUI SPACE
+DELAY 700
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 2000
+STRING cat > ~/mac_update.sh <<'FLIPPER_EOF'
+ENTER
+STRING set -u
+ENTER
+STRING rm -f -- "$0"
+ENTER
+STRING echo "== Aktualizacja: macOS $(sw_vers -productVersion) ($(uname -m)) =="
+ENTER
+STRING bledy=0
+ENTER
+STRING restart=0
+ENTER
+STRING krok() {
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> $*"
+ENTER
+STRING   "$@" || { echo "BLAD: $*"; bledy=$((bledy+1)); }
+ENTER
+STRING }
+ENTER
+STRING brew=""
+ENTER
+STRING if command -v brew >/dev/null; then
+ENTER
+STRING   brew=$(command -v brew)
+ENTER
+STRING elif [ -x /opt/homebrew/bin/brew ]; then
+ENTER
+STRING   brew=/opt/homebrew/bin/brew
+ENTER
+STRING elif [ -x /usr/local/bin/brew ]; then
+ENTER
+STRING   brew=/usr/local/bin/brew
+ENTER
+STRING fi
+ENTER
+STRING if [ -n "$brew" ]; then
+ENTER
+STRING   krok "$brew" update
+ENTER
+STRING   krok "$brew" upgrade
+ENTER
+STRING   krok "$brew" cleanup
+ENTER
+STRING fi
+ENTER
+STRING mas=""
+ENTER
+STRING if command -v mas >/dev/null; then
+ENTER
+STRING   mas=$(command -v mas)
+ENTER
+STRING elif [ -n "$brew" ] && [ -x "$(dirname "$brew")/mas" ]; then
+ENTER
+STRING   mas="$(dirname "$brew")/mas"
+ENTER
+STRING fi
+ENTER
+STRING if [ -n "$mas" ]; then
+ENTER
+STRING   krok "$mas" upgrade
+ENTER
+STRING else
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> App Store: otworz App Store > Uaktualnienia (albo zainstaluj: brew install mas)"
+ENTER
+STRING fi
+ENTER
+STRING echo
+ENTER
+STRING echo "-> Szukanie aktualizacji systemu (moze potrwac kilka minut)"
+ENTER
+STRING lista=$(softwareupdate -l 2>&1)
+ENTER
+STRING printf '%s\n' "$lista"
+ENTER
+STRING glowna=$(sw_vers -productVersion | cut -d. -f1)
+ENTER
+STRING wybor=$(printf '%s\n' "$lista" | awk -v g="$glowna" '
+ENTER
+STRING   /^\* Label: / { label = $0; sub(/^\* Label: /, "", label); next }
+ENTER
+STRING   length(label) > 0 && /Title:/ {
+ENTER
+STRING     t = $0; sub(/^.*Title: /, "", t); sub(/, Version:.*$/, "", t)
+ENTER
+STRING     v = $0; sub(/^.*Version: /, "", v); sub(/,.*$/, "", v)
+ENTER
+STRING     split(v, p, ".")
+ENTER
+STRING     if (t ~ /^macOS/ && p[1] + 0 > g + 0) print "POMIN|" label
+ENTER
+STRING     else if ($0 ~ /restart/) print "R|" label
+ENTER
+STRING     else print "-|" label
+ENTER
+STRING     label = ""
+ENTER
+STRING   }')
+ENTER
+STRING n=0
+ENTER
+STRING while IFS='|' read -r typ etykieta; do
+ENTER
+STRING   [ -n "$etykieta" ] || continue
+ENTER
+STRING   if [ "$typ" = "POMIN" ]; then
+ENTER
+STRING     echo "Pomijam nowa wersje systemu: $etykieta (Ustawienia > Ogolne > Uaktualnienia)"
+ENTER
+STRING     continue
+ENTER
+STRING   fi
+ENTER
+STRING   [ "$typ" = "R" ] && restart=1
+ENTER
+STRING   etykiety[n]=$etykieta
+ENTER
+STRING   n=$((n+1))
+ENTER
+STRING done <<< "$wybor"
+ENTER
+STRING if [ "$n" -gt 0 ]; then
+ENTER
+STRING   echo "Haslo: wpisz haslo swojego konta (administratora)"
+ENTER
+STRING   krok sudo softwareupdate -i "${etykiety[@]}"
+ENTER
+STRING else
+ENTER
+STRING   echo "Brak aktualizacji systemu do zainstalowania"
+ENTER
+STRING fi
+ENTER
+STRING echo
+ENTER
+STRING if [ "$bledy" -eq 0 ]; then
+ENTER
+STRING   echo "== Gotowe: system zaktualizowany =="
+ENTER
+STRING else
+ENTER
+STRING   echo "== Zakonczono z bledami: $bledy =="
+ENTER
+STRING fi
+ENTER
+STRING if [ "$restart" -eq 1 ]; then
+ENTER
+STRING   echo "UWAGA: wymagany restart - aktualizacje systemu instaluja sie podczas restartu"
+ENTER
+STRING   printf 'Uruchomic ponownie teraz? [t/N]: '
+ENTER
+STRING   read -r odp
+ENTER
+STRING   case "$odp" in
+ENTER
+STRING     [tTyY]*) sudo shutdown -r now ;;
+ENTER
+STRING   esac
+ENTER
+STRING fi
+ENTER
+STRING FLIPPER_EOF
+ENTER
+DELAY 300
+STRING clear; /bin/bash ~/mac_update.sh
+ENTER
