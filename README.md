@@ -98,17 +98,32 @@ Krotkie skrypty (aktualizacja macOS i Linuxa) sa wpisywane zwyklym tekstem.
 
 ## Skrypty
 
-| Skrypt | Typ | System | Opis |
+Nazwa skryptu prowadzi do jego pelnego opisu, kolumna **Plik** – do gotowego
+pliku dla Flippera.
+
+### macOS
+
+| Skrypt | Typ | Co robi | Plik |
 |---|---|---|---|
-| [`badusb/macos/aktualizacja-mac.txt`](badusb/macos/aktualizacja-mac.txt) | BadUSB | macOS | Aktualizacja: Homebrew, aplikacje z App Store (przez `mas`), poprawki macOS (bez przechodzenia na nowa wersje systemu), pytanie o restart. [Opis](src/badusb/macos/mac-update/README.md) |
-| [`badusb/macos/diagnostyka-mac.txt`](badusb/macos/diagnostyka-mac.txt) | BadUSB | macOS | Test podzespolow Maca zalezny od wykrytego sprzetu: CPU, RAM, dyski, bateria, Wi-Fi/siec, GPU, ekran, audio, kamera, klawiatura. [Opis](src/badusb/macos/mac-hwtest/README.md) |
-| [`badusb/macos/sprzatanie-mac.txt`](badusb/macos/sprzatanie-mac.txt) | BadUSB | macOS | Sprzatanie: Homebrew, dane Xcode (DerivedData, symulatory), podglad Quick Look, stare logi; cache aplikacji i kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. [Opis](src/badusb/macos/mac-cleanup/README.md) |
-| [`badusb/linux/aktualizacja-linux.txt`](badusb/linux/aktualizacja-linux.txt) | BadUSB | Linux | Aktualizacja systemu: wykrywa apt/dnf/rpm-ostree/pacman/zypper/apk, aktualizuje tez Flatpak i Snap, informuje o potrzebie restartu. [Opis](src/badusb/linux/linux-update/README.md) |
-| [`badusb/linux/diagnostyka-linux.txt`](badusb/linux/diagnostyka-linux.txt) | BadUSB | Linux | Diagnostyka systemu i podzespolow: uslugi, aktualizacje, CPU z temperaturami, RAM, dyski/SMART, bateria, GPU, ekrany, audio, kamera, sieci, log jadra (MCE, bledy I/O). [Opis](src/badusb/linux/linux-hwtest/README.md) |
-| [`badusb/linux/sprzatanie-linux.txt`](badusb/linux/sprzatanie-linux.txt) | BadUSB | Linux | Sprzatanie: cache i nieuzywane pakiety (apt/dnf/rpm-ostree/pacman/zypper), stare logi, nieuzywane Flatpaki i stare wersje Snapow, miniatury; kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. [Opis](src/badusb/linux/linux-cleanup/README.md) |
-| [`badusb/windows/aktualizacja-windows.txt`](badusb/windows/aktualizacja-windows.txt) | BadUSB | Windows | Aktualizacja systemu (prosi o administratora przez UAC): Windows Update ze sterownikami, aplikacje przez winget, Sklep Microsoft, sygnatury Defendera, pytanie o restart. [Opis](src/badusb/windows/win-update/README.md) |
-| [`badusb/windows/diagnostyka-windows.txt`](badusb/windows/diagnostyka-windows.txt) | BadUSB | Windows | Diagnostyka systemu i podzespolow: aktualizacje, zabezpieczenia, CPU, RAM, dyski/SMART, bateria, GPU, ekrany, audio, kamera, sieci, sterowniki, dziennik zdarzen (WHEA, BSOD). [Opis](src/badusb/windows/win-hwtest/README.md) |
-| [`badusb/windows/sprzatanie-windows.txt`](badusb/windows/sprzatanie-windows.txt) | BadUSB | Windows | Sprzatanie (prosi o administratora przez UAC): pliki tymczasowe, pobrane pliki Windows Update, Optymalizacja dostarczania, magazyn skladnikow (DISM), stare zrzuty awarii; kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. [Opis](src/badusb/windows/win-cleanup/README.md) |
+| **[Diagnostyka](src/badusb/macos/mac-hwtest/README.md)** | BadUSB | Test podzespolow zalezny od wykrytego sprzetu: CPU, RAM, dyski, bateria, Wi-Fi/siec, GPU, ekran, audio, kamera, klawiatura. | [`diagnostyka-mac.txt`](badusb/macos/diagnostyka-mac.txt) |
+| **[Aktualizacja](src/badusb/macos/mac-update/README.md)** | BadUSB | Homebrew, aplikacje z App Store (przez `mas`), poprawki macOS (bez przechodzenia na nowa wersje systemu), pytanie o restart. | [`aktualizacja-mac.txt`](badusb/macos/aktualizacja-mac.txt) |
+| **[Sprzatanie](src/badusb/macos/mac-cleanup/README.md)** | BadUSB | Homebrew, dane Xcode (DerivedData, symulatory), podglad Quick Look, stare logi; cache aplikacji i kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. | [`sprzatanie-mac.txt`](badusb/macos/sprzatanie-mac.txt) |
+
+### Linux
+
+| Skrypt | Typ | Co robi | Plik |
+|---|---|---|---|
+| **[Diagnostyka](src/badusb/linux/linux-hwtest/README.md)** | BadUSB | Uslugi, aktualizacje, CPU z temperaturami, RAM, dyski/SMART, bateria, GPU, ekrany, audio, kamera, sieci, log jadra (MCE, bledy I/O). | [`diagnostyka-linux.txt`](badusb/linux/diagnostyka-linux.txt) |
+| **[Aktualizacja](src/badusb/linux/linux-update/README.md)** | BadUSB | Wykrywa apt/dnf/rpm-ostree/pacman/zypper/apk, aktualizuje tez Flatpak i Snap, informuje o potrzebie restartu. | [`aktualizacja-linux.txt`](badusb/linux/aktualizacja-linux.txt) |
+| **[Sprzatanie](src/badusb/linux/linux-cleanup/README.md)** | BadUSB | Cache i nieuzywane pakiety (apt/dnf/rpm-ostree/pacman/zypper), stare logi, nieuzywane Flatpaki i stare wersje Snapow, miniatury; kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. | [`sprzatanie-linux.txt`](badusb/linux/sprzatanie-linux.txt) |
+
+### Windows
+
+| Skrypt | Typ | Co robi | Plik |
+|---|---|---|---|
+| **[Diagnostyka](src/badusb/windows/win-hwtest/README.md)** | BadUSB | Aktualizacje, zabezpieczenia, CPU, RAM, dyski/SMART, bateria, GPU, ekrany, audio, kamera, sieci, sterowniki, dziennik zdarzen (WHEA, BSOD). | [`diagnostyka-windows.txt`](badusb/windows/diagnostyka-windows.txt) |
+| **[Aktualizacja](src/badusb/windows/win-update/README.md)** | BadUSB | Prosi o administratora przez UAC. Windows Update ze sterownikami, aplikacje przez winget, Sklep Microsoft, sygnatury Defendera, pytanie o restart. | [`aktualizacja-windows.txt`](badusb/windows/aktualizacja-windows.txt) |
+| **[Sprzatanie](src/badusb/windows/win-cleanup/README.md)** | BadUSB | Prosi o administratora przez UAC. Pliki tymczasowe, pobrane pliki Windows Update, Optymalizacja dostarczania, magazyn skladnikow (DISM), stare zrzuty awarii; kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. | [`sprzatanie-windows.txt`](badusb/windows/sprzatanie-windows.txt) |
 
 ## Budowanie
 
@@ -130,7 +145,8 @@ Pliki w `badusb/` sa generowane ze zrodel w `src/`. Po zmianie zrodla:
      (gzip + base64 + suma SHA-256).
    - Windows: w `build.sh` wywolaj `ps_payload` z `src/badusb/windows/ps-payload.sh`
      (patrz `win-update/build.sh`). Skrypt `.ps1` musi byc w samym ASCII.
-3. Dopisz skrypt do tabeli powyzej (typ: BadUSB, Sub-GHz, NFC, Infrared, RFID, iButton).
+3. Dopisz skrypt do tabeli swojego systemu w sekcji **Skrypty** (typ: BadUSB, Sub-GHz,
+   NFC, Infrared, RFID, iButton).
 
 ## Uwaga
 
