@@ -108,6 +108,7 @@ Krotkie skrypty (aktualizacja macOS i Linuxa) sa wpisywane zwyklym tekstem.
 | [`badusb/linux/sprzatanie-linux.txt`](badusb/linux/sprzatanie-linux.txt) | BadUSB | Linux | Sprzatanie: cache i nieuzywane pakiety (apt/dnf/rpm-ostree/pacman/zypper), stare logi, nieuzywane Flatpaki i stare wersje Snapow, miniatury; kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. [Opis](src/badusb/linux/linux-cleanup/README.md) |
 | [`badusb/windows/aktualizacja-windows.txt`](badusb/windows/aktualizacja-windows.txt) | BadUSB | Windows | Aktualizacja systemu (prosi o administratora przez UAC): Windows Update ze sterownikami, aplikacje przez winget, Sklep Microsoft, sygnatury Defendera, pytanie o restart. [Opis](src/badusb/windows/win-update/README.md) |
 | [`badusb/windows/diagnostyka-windows.txt`](badusb/windows/diagnostyka-windows.txt) | BadUSB | Windows | Diagnostyka systemu i podzespolow: aktualizacje, zabezpieczenia, CPU, RAM, dyski/SMART, bateria, GPU, ekrany, audio, kamera, sieci, sterowniki, dziennik zdarzen (WHEA, BSOD). [Opis](src/badusb/windows/win-hwtest/README.md) |
+| [`badusb/windows/sprzatanie-windows.txt`](badusb/windows/sprzatanie-windows.txt) | BadUSB | Windows | Sprzatanie (prosi o administratora przez UAC): pliki tymczasowe, pobrane pliki Windows Update, Optymalizacja dostarczania, magazyn skladnikow (DISM), stare zrzuty awarii; kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. [Opis](src/badusb/windows/win-cleanup/README.md) |
 
 ## Budowanie
 
