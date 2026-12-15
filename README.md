@@ -85,6 +85,7 @@ Pliki `.gitkeep` sa nieszkodliwe, ale tez nie sa potrzebne.
 |---|---|---|---|
 | [`badusb/macos/diagnostyka-mac.txt`](badusb/macos/diagnostyka-mac.txt) | BadUSB | macOS | Test podzespolow Maca zalezny od wykrytego sprzetu: CPU, RAM, dyski, bateria, Wi-Fi/siec, GPU, ekran, audio, kamera, klawiatura. [Opis](src/badusb/macos/mac-hwtest/README.md) |
 | [`badusb/linux/aktualizacja-linux.txt`](badusb/linux/aktualizacja-linux.txt) | BadUSB | Linux | Aktualizacja systemu: wykrywa apt/dnf/rpm-ostree/pacman/zypper/apk, aktualizuje tez Flatpak i Snap, informuje o potrzebie restartu. [Opis](src/badusb/linux/linux-update/README.md) |
+| [`badusb/linux/diagnostyka-linux.txt`](badusb/linux/diagnostyka-linux.txt) | BadUSB | Linux | Diagnostyka systemu i podzespolow: uslugi, aktualizacje, CPU z temperaturami, RAM, dyski/SMART, bateria, GPU, ekrany, audio, kamera, sieci, log jadra (MCE, bledy I/O). [Opis](src/badusb/linux/linux-hwtest/README.md) |
 
 ## Budowanie
 
