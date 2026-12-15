@@ -1,0 +1,161 @@
+REM Sprzatanie systemu macOS - Flipper Zero BadUSB
+REM Wygenerowano z mac_cleanup.sh (2026-12-15)
+REM Uklad klawiatury na Macu: ABC / U.S. / Polski Pro
+DELAY 1000
+GUI SPACE
+DELAY 700
+STRING Terminal
+DELAY 500
+ENTER
+DELAY 2000
+STRING cat > ~/mac_cleanup.sh <<'FLIPPER_EOF'
+ENTER
+STRING set -u
+ENTER
+STRING rm -f -- "$0"
+ENTER
+STRING echo "== Sprzatanie: macOS $(sw_vers -productVersion) =="
+ENTER
+STRING bledy=0
+ENTER
+STRING krok() {
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> $*"
+ENTER
+STRING   "$@" || { echo "BLAD: $*"; bledy=$((bledy+1)); }
+ENTER
+STRING }
+ENTER
+STRING wolne() { df -Pk "$HOME" 2>/dev/null | awk 'NR == 2 { print $4 }'; }
+ENTER
+STRING rozmiar() { du -sh "$1" 2>/dev/null | cut -f1; }
+ENTER
+STRING pytaj() {
+ENTER
+STRING   printf '%s [t/N]: ' "$1"
+ENTER
+STRING   read -r odp
+ENTER
+STRING   case "$odp" in [tTyY]*) return 0 ;; esac
+ENTER
+STRING   return 1
+ENTER
+STRING }
+ENTER
+STRING przed=$(wolne)
+ENTER
+STRING brew=""
+ENTER
+STRING if command -v brew >/dev/null; then
+ENTER
+STRING   brew=$(command -v brew)
+ENTER
+STRING elif [ -x /opt/homebrew/bin/brew ]; then
+ENTER
+STRING   brew=/opt/homebrew/bin/brew
+ENTER
+STRING elif [ -x /usr/local/bin/brew ]; then
+ENTER
+STRING   brew=/usr/local/bin/brew
+ENTER
+STRING fi
+ENTER
+STRING if [ -n "$brew" ]; then
+ENTER
+STRING   krok "$brew" autoremove
+ENTER
+STRING   krok "$brew" cleanup --prune=all
+ENTER
+STRING fi
+ENTER
+STRING dd="$HOME/Library/Developer/Xcode/DerivedData"
+ENTER
+STRING if [ -d "$dd" ]; then
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> Xcode DerivedData ($(rozmiar "$dd"))"
+ENTER
+STRING   rm -rf "$dd"
+ENTER
+STRING fi
+ENTER
+STRING case "$(xcode-select -p 2>/dev/null)" in
+ENTER
+STRING   *Xcode*.app*) krok xcrun simctl delete unavailable ;;
+ENTER
+STRING esac
+ENTER
+STRING krok qlmanage -r cache
+ENTER
+STRING if [ -d "$HOME/Library/Logs" ]; then
+ENTER
+STRING   echo
+ENTER
+STRING   echo "-> logi starsze niz 30 dni (~/Library/Logs)"
+ENTER
+STRING   find "$HOME/Library/Logs" -type f -mtime +30 -delete 2>/dev/null
+ENTER
+STRING fi
+ENTER
+STRING c="$HOME/Library/Caches"
+ENTER
+STRING if [ -d "$c" ]; then
+ENTER
+STRING   echo
+ENTER
+STRING   if pytaj "Wyczyscic cache aplikacji ($(rozmiar "$c"))? Najpierw zamknij programy."; then
+ENTER
+STRING     echo "-> ~/Library/Caches"
+ENTER
+STRING     find "$c" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null
+ENTER
+STRING     echo "   gotowe (katalogi chronione przez macOS zostaly pominiete)"
+ENTER
+STRING   else
+ENTER
+STRING     echo "Cache pozostawiony"
+ENTER
+STRING   fi
+ENTER
+STRING fi
+ENTER
+STRING echo
+ENTER
+STRING if pytaj "Oproznic kosz? Plikow nie da sie potem odzyskac."; then
+ENTER
+STRING   krok osascript -e 'tell application "Finder" to empty trash'
+ENTER
+STRING else
+ENTER
+STRING   echo "Kosz pozostawiony"
+ENTER
+STRING fi
+ENTER
+STRING po=$(wolne)
+ENTER
+STRING echo
+ENTER
+STRING if [ -n "$przed" ] && [ -n "$po" ]; then
+ENTER
+STRING   echo "Zwolniono: $(( (po - przed) / 1024 )) MB (wolne: $(( po / 1024 )) MB)"
+ENTER
+STRING fi
+ENTER
+STRING if [ "$bledy" -eq 0 ]; then
+ENTER
+STRING   echo "== Gotowe: system posprzatany =="
+ENTER
+STRING else
+ENTER
+STRING   echo "== Zakonczono z bledami: $bledy =="
+ENTER
+STRING fi
+ENTER
+STRING FLIPPER_EOF
+ENTER
+DELAY 300
+STRING clear; /bin/bash ~/mac_cleanup.sh
+ENTER
