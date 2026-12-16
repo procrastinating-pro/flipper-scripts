@@ -163,6 +163,47 @@ pliku dla Flippera.
 | **[Reset dzwieku](src/badusb/windows/win-audio/README.md)** | BadUSB | Prosi o administratora przez UAC. Karty i urzadzenia audio, glosnosc i wyciszenie (wlaczenie po potwierdzeniu), restart Audiosrv i AudioEndpointBuilder; ponowne wlaczenie urzadzen z bledem i dzwiek testowy po potwierdzeniu. | [`reset-dzwieku-windows.txt`](badusb/windows/reset-dzwieku-windows.txt) |
 | **[Reset Bluetooth](src/badusb/windows/win-bluetooth/README.md)** | BadUSB | Prosi o administratora przez UAC. Adapter, uslugi Bluetooth (przywrocenie i restart); ponowne wlaczenie adaptera i usuniecie sparowanego urzadzenia po potwierdzeniu. | [`reset-bluetooth-windows.txt`](badusb/windows/reset-bluetooth-windows.txt) |
 
+## Stan testow
+
+Kazdy skrypt przechodzi przy budowaniu kontrole skladni i sprawdzenie, ze plik dla Flippera
+rozpakowuje sie dokladnie do zrodla. Ponizsza tabela mowi, ktore skrypty byly **uruchomione
+na prawdziwym komputerze**.
+
+- **dziala** – uruchomiony na prawdziwym komputerze, zadzialal.
+- **czesciowo** – uruchomiona tylko czesc skryptu albo znalezione bledy sa poprawione, ale po
+  poprawce skrypt nie byl uruchamiany ponownie (patrz uwagi pod tabela).
+- **do testu** – jeszcze nie uruchamiany na prawdziwym komputerze.
+
+| Skrypt | Windows | macOS | Linux |
+|---|---|---|---|
+| Diagnostyka | dziala | dziala | dziala |
+| Aktualizacja | dziala | do testu | dziala |
+| Sprzatanie | do testu | do testu | dziala |
+| Naprawa | dziala | do testu | do testu |
+| Skan antywirusowy | dziala | do testu | czesciowo (1) |
+| Reset sieci | do testu | do testu | czesciowo (2) |
+| Reset Windows Update / Reset aktualizacji / Naprawa repozytoriow | do testu | do testu | czesciowo (3) |
+| Raporty do pliku | do testu | do testu | czesciowo (4) |
+| Punkt przywracania / Migawka systemu | do testu | do testu | do testu |
+| Restart Eksploratora / Findera i Docka / pulpitu | do testu | do testu | do testu |
+| Naprawa Sklepu / App Store / centrum oprogramowania | do testu | do testu | do testu |
+| Reset kolejki drukarki | do testu | do testu | do testu |
+| Test pamieci RAM | do testu | do testu | do testu |
+| Reset dzwieku | do testu | do testu | do testu |
+| Reset Bluetooth | do testu | do testu | do testu |
+
+Uwagi (Linux, Ubuntu 24.04):
+
+1. Instalacja ClamAV po potwierdzeniu dziala. Poprawione: zepsute repozytorium (stare PPA)
+   blokowalo instalacje, a `clamscan` nie mogl zapisac logu w `/tmp`. Skan po poprawce – do testu.
+2. Uruchomiony tylko test polaczenia (bez sudo); sam reset – do testu.
+3. Sprawdzenie warunkow (zegar, miejsce, DNS) dziala. Poprawiony falszywy alarm "trwa inna
+   instalacja". Dalsza czesc – do testu.
+4. Uruchomione bez sudo; czesc wymagajaca sudo – do testu.
+
+Jesli uruchomisz skrypt oznaczony "do testu", zglos wynik (dziala / blad z komunikatem) w
+zakladce Issues na GitHubie.
+
 ## Rekomendowana kolejnosc
 
 Nazwy skryptow sa wspolne dla wszystkich systemow. Ten sam krok to na kazdym systemie
