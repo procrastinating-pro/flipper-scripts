@@ -89,7 +89,7 @@ Pliki `.gitkeep` sa nieszkodliwe, ale tez nie sa potrzebne.
 |---|---|---|---|
 | macOS | Spotlight (Cmd+Spacja) -> Terminal | ABC / U.S. / Polski Pro | aktualizacja prosi o haslo sudo – wpisujesz je sam |
 | Linux | Ctrl+Alt+T (w niektorych srodowiskach trzeba ustawic ten skrot) | US / Polski (programisty) | aktualizacja i czesc diagnostyki prosza o haslo sudo |
-| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja, sprzatanie, naprawa, resety sieci i Windows Update, skan antywirusowy (i opcjonalnie diagnostyka) prosza o administratora oknem UAC – potwierdzasz sam |
+| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja, sprzatanie, naprawa, resety sieci i Windows Update, skan antywirusowy, punkt przywracania (i opcjonalnie diagnostyka) prosza o administratora oknem UAC – potwierdzasz sam |
 
 Dluzsze skrypty (diagnostyka) sa wpisywane jako skompresowane dane base64,
 zapisywane do pliku i uruchamiane dopiero po sprawdzeniu sumy SHA-256 – jesli
@@ -128,6 +128,7 @@ pliku dla Flippera.
 | **[Reset sieci](src/badusb/windows/win-netreset/README.md)** | BadUSB | Prosi o administratora przez UAC. Test polaczenia (karta, brama, DNS, internet), lekki reset (cache DNS i ARP, odnowienie DHCP, restart kart), ponowny test; pelny reset (winsock, TCP/IP) po potwierdzeniu, z zapisem konfiguracji; pytanie o restart. | [`reset-sieci-windows.txt`](badusb/windows/reset-sieci-windows.txt) |
 | **[Reset Windows Update](src/badusb/windows/win-wureset/README.md)** | BadUSB | Prosi o administratora przez UAC. Ostatnie bledy aktualizacji, przywrocenie wylaczonych uslug, SoftwareDistribution i catroot2 -> `*.old`, kolejka BITS, ponowne uruchomienie uslug, test wyszukiwania aktualizacji. | [`reset-wu-windows.txt`](badusb/windows/reset-wu-windows.txt) |
 | **[Skan antywirusowy](src/badusb/windows/win-avscan/README.md)** | BadUSB | Prosi o administratora przez UAC. Stan Microsoft Defendera, aktualizacja sygnatur, skan szybki / pelny / offline do wyboru, lista wykrytych zagrozen; usuwanie pozostalych po potwierdzeniu; pytanie o restart. | [`skan-av-windows.txt`](badusb/windows/skan-av-windows.txt) |
+| **[Punkt przywracania](src/badusb/windows/win-restorepoint/README.md)** | BadUSB | Prosi o administratora przez UAC. Stan ochrony systemu (wlaczenie po potwierdzeniu), punkt przywracania z wlasnym opisem (takze gdy w ciagu 24 h byl juz inny), sprawdzenie, ze powstal, lista ostatnich punktow. | [`punkt-przywracania-windows.txt`](badusb/windows/punkt-przywracania-windows.txt) |
 
 ## Budowanie
 
