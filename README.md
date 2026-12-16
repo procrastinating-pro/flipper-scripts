@@ -184,11 +184,11 @@ na prawdziwym komputerze**.
 | Reset sieci | do testu | do testu | czesciowo (2) |
 | Reset Windows Update / Reset aktualizacji / Naprawa repozytoriow | do testu | do testu | dziala |
 | Raporty do pliku | do testu | do testu | dziala |
-| Punkt przywracania / Migawka systemu | do testu | do testu | do testu |
-| Restart Eksploratora / Findera i Docka / pulpitu | do testu | do testu | do testu |
+| Punkt przywracania / Migawka systemu | do testu | do testu | czesciowo (3) |
+| Restart Eksploratora / Findera i Docka / pulpitu | do testu | do testu | dziala |
 | Naprawa Sklepu / App Store / centrum oprogramowania | do testu | do testu | do testu |
 | Reset kolejki drukarki | do testu | do testu | do testu |
-| Test pamieci RAM | do testu | do testu | do testu |
+| Test pamieci RAM | do testu | do testu | dziala |
 | Reset dzwieku | do testu | do testu | do testu |
 | Reset Bluetooth | do testu | do testu | do testu |
 
@@ -200,6 +200,8 @@ Uwagi (Linux, Ubuntu 24.04):
    zapisac ani odczytac, przerwany skan konczyl sie napisem "Gotowe". Do testu: pelny skan do
    konca, kwarantanna wybranych plikow, traktowanie obrazow kontenerow.
 2. Uruchomiony tylko test polaczenia (bez sudo); sam reset – do testu.
+3. Ext4: instalacja Timeshift po potwierdzeniu dziala. Poprawione: Timeshift 24.01 odrzucal
+   `--tags O`, przez co migawka nie powstawala. Utworzenie migawki po poprawce – do testu.
 
 Jesli uruchomisz skrypt oznaczony "do testu", zglos wynik (dziala / blad z komunikatem) w
 zakladce Issues na GitHubie.

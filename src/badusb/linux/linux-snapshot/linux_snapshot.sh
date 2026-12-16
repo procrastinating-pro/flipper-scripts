@@ -121,7 +121,10 @@ opis
 przed=$(printf '%s\n' "$lista" | grep -cE '^[0-9]+[[:space:]]+>')
 echo
 echo "-> Tworzenie migawki (Btrfs: kilka sekund; rsync: pierwsza kilka-kilkanascie minut)"
-sudo timeshift --create "${tryb[@]}" --comments "$o" --tags O --scripted 2>&1 | grep -vE '^[[:space:]]*$' | tail -n 15 | sed 's/^/   /'
+[ "$root_fs" != btrfs ] && echo "   (to moze potrwac kilkanascie minut - nie zamykaj okna)"
+# Bez --tags: domyslny znacznik to O (na zadanie), a Timeshift 24.01 blednie odrzuca jawne "--tags O".
+# Komunikaty na biezaco (bez tail), zeby dluga kopia rsync nie wygladala na zawieszona.
+sudo timeshift --create "${tryb[@]}" --comments "$o" --scripted 2>&1 | grep --line-buffered -vE '^[[:space:]]*$' | sed -u 's/^/   /'
 lista=$(sudo timeshift --list 2>&1)
 po=$(printf '%s\n' "$lista" | grep -cE '^[0-9]+[[:space:]]+>')
 echo
