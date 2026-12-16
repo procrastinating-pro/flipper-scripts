@@ -89,9 +89,9 @@ Pliki `.gitkeep` sa nieszkodliwe, ale tez nie sa potrzebne.
 
 | System | Jak Flipper otwiera terminal | Uklad klawiatury | Uprawnienia |
 |---|---|---|---|
-| macOS | Spotlight (Cmd+Spacja) -> Terminal | ABC / U.S. / Polski Pro | aktualizacja, naprawa, resety i migawka prosza o haslo sudo (raporty opcjonalnie) – wpisujesz je sam |
-| Linux | Ctrl+Alt+T (w niektorych srodowiskach trzeba ustawic ten skrot) | US / Polski (programisty) | wiekszosc skryptow prosi o haslo sudo (diagnostyka i raporty czesciowo) – wpisujesz je sam |
-| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja, sprzatanie, naprawa, resety sieci i Windows Update, skan antywirusowy, punkt przywracania, reset drukarki, test RAM (opcjonalnie diagnostyka i raporty) prosza o administratora oknem UAC – potwierdzasz sam |
+| macOS | Spotlight (Cmd+Spacja) -> Terminal | ABC / U.S. / Polski Pro | aktualizacja, naprawa, resety, test RAM i migawka prosza o haslo sudo (raporty i restart Findera opcjonalnie, naprawa App Store bez hasla) – wpisujesz je sam |
+| Linux | Ctrl+Alt+T (w niektorych srodowiskach trzeba ustawic ten skrot) | US / Polski (programisty) | wiekszosc skryptow prosi o haslo sudo (diagnostyka i raporty czesciowo, reset dzwieku tylko do instalacji, restart pulpitu bez hasla) – wpisujesz je sam |
+| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja, sprzatanie, naprawa, resety sieci i Windows Update, skan antywirusowy, punkt przywracania, reset drukarki, test RAM, resety dzwieku i Bluetooth (opcjonalnie diagnostyka i raporty) prosza o administratora oknem UAC – potwierdzasz sam |
 
 Dluzsze skrypty (diagnostyka, naprawa, resety, raporty, skany, migawki) sa wpisywane jako skompresowane dane base64,
 zapisywane do pliku i uruchamiane dopiero po sprawdzeniu sumy SHA-256 – jesli
@@ -115,6 +115,13 @@ pliku dla Flippera.
 | **[Raporty do pliku](src/badusb/macos/mac-reports/README.md)** | BadUSB | system_profiler (bez numerow seryjnych), dyski, bateria, aplikacje, autostart, procesy, siec, aktualizacje, zabezpieczenia, bledy z dziennika, raporty awarii – do folderu i ZIP-a na pulpicie. | [`raporty-mac.txt`](badusb/macos/raporty-mac.txt) |
 | **[Skan antywirusowy](src/badusb/macos/mac-avscan/README.md)** | BadUSB | XProtect, Gatekeeper, autostart spoza Apple z podpisami; skan ClamAV do wyboru (instalacja ClamAV i Homebrew po potwierdzeniu); kwarantanna po potwierdzeniu. | [`skan-av-mac.txt`](badusb/macos/skan-av-mac.txt) |
 | **[Migawka systemu](src/badusb/macos/mac-snapshot/README.md)** | BadUSB | Lokalna migawka APFS (tmutil) ze sprawdzeniem, stan Time Machine, pelna kopia po potwierdzeniu, instrukcja przywracania. | [`migawka-mac.txt`](badusb/macos/migawka-mac.txt) |
+| **[Reset aktualizacji](src/badusb/macos/mac-updreset/README.md)** | BadUSB | Wolne miejsce, zegar, serwery Apple, katalog beta/wlasny i MDM; przywrocenie katalogu Apple po potwierdzeniu, restart uslug aktualizacji, ponowne wyszukanie. | [`reset-aktualizacji-mac.txt`](badusb/macos/reset-aktualizacji-mac.txt) |
+| **[Naprawa App Store](src/badusb/macos/mac-appstore/README.md)** | BadUSB | Bez sudo. Zamkniecie App Store i procesow pobierania, cache App Store, lista aktualizacji przez `mas` (instalacja po potwierdzeniu), ponowne otwarcie. | [`naprawa-app-store-mac.txt`](badusb/macos/naprawa-app-store-mac.txt) |
+| **[Restart Findera i Docka](src/badusb/macos/mac-finder/README.md)** | BadUSB | Finder, Dock, pasek menu, Centrum sterowania, Quick Look; cache ikon i uklad Launchpada po potwierdzeniu. | [`restart-findera-mac.txt`](badusb/macos/restart-findera-mac.txt) |
+| **[Reset kolejki drukarki](src/badusb/macos/mac-cups/README.md)** | BadUSB | Drukarki i zadania, czyszczenie kolejki, restart CUPS, wznowienie wstrzymanych drukarek; strona testowa i pelny reset drukowania po potwierdzeniu. | [`reset-drukarki-mac.txt`](badusb/macos/reset-drukarki-mac.txt) |
+| **[Test pamieci RAM](src/badusb/macos/mac-memtest/README.md)** | BadUSB | Pamiec, swap, raporty panic; test memtester (instalacja po potwierdzeniu) albo instrukcja Diagnostyki Apple. | [`test-ramu-mac.txt`](badusb/macos/test-ramu-mac.txt) |
+| **[Reset dzwieku](src/badusb/macos/mac-audio/README.md)** | BadUSB | Urzadzenia, glosnosc i wyciszenie (wlaczenie po potwierdzeniu), restart Core Audio; ustawienia fabryczne audio i dzwiek testowy po potwierdzeniu. | [`reset-dzwieku-mac.txt`](badusb/macos/reset-dzwieku-mac.txt) |
+| **[Reset Bluetooth](src/badusb/macos/mac-bluetooth/README.md)** | BadUSB | Stan i urzadzenia, restart bluetoothd, wylaczenie i wlaczenie (blueutil – instalacja po potwierdzeniu); usuniecie urzadzenia i pelny reset po potwierdzeniu. | [`reset-bluetooth-mac.txt`](badusb/macos/reset-bluetooth-mac.txt) |
 
 ### Linux
 
@@ -128,6 +135,13 @@ pliku dla Flippera.
 | **[Raporty do pliku](src/badusb/linux/linux-reports/README.md)** | BadUSB | System, sprzet (inxi, lspci, lsusb, sensors), dyski i SMART, pakiety, aktualizacje, uslugi, siec, bledy z dziennika i dmesg, coredumpy – do folderu i .tar.gz; brakujace narzedzia instaluje po potwierdzeniu. | [`raporty-linux.txt`](badusb/linux/raporty-linux.txt) |
 | **[Skan antywirusowy](src/badusb/linux/linux-avscan/README.md)** | BadUSB | ClamAV (instalacja po potwierdzeniu), aktualizacja sygnatur, skan szybki / katalog domowy / caly system, kwarantanna po potwierdzeniu; test rootkitow rkhunter po potwierdzeniu. | [`skan-av-linux.txt`](badusb/linux/skan-av-linux.txt) |
 | **[Migawka systemu](src/badusb/linux/linux-snapshot/README.md)** | BadUSB | Snapper, Timeshift albo przypiecie wdrozenia rpm-ostree; brak narzedzia – instalacja Timeshift po potwierdzeniu; sprawdzenie, ze migawka powstala. | [`migawka-linux.txt`](badusb/linux/migawka-linux.txt) |
+| **[Naprawa repozytoriow](src/badusb/linux/linux-reporeset/README.md)** | BadUSB | Zegar, miejsce, DNS; apt/dnf/pacman/zypper/apk/rpm-ostree: odswiezenie list pakietow, uszkodzone listy, klucze, mirrory (reflector – instalacja po potwierdzeniu); wylaczenie niedzialajacych repozytoriow zewnetrznych po potwierdzeniu. | [`naprawa-repozytoriow-linux.txt`](badusb/linux/naprawa-repozytoriow-linux.txt) |
+| **[Naprawa centrum oprogramowania](src/badusb/linux/linux-swcenter/README.md)** | BadUSB | GNOME Software, Discover, Snap Store, Menedzer programow: cache, naprawa Flatpaka (Flathub po potwierdzeniu), PackageKit, AppStream; zawieszone operacje Snap po potwierdzeniu. | [`naprawa-centrum-oprogramowania-linux.txt`](badusb/linux/naprawa-centrum-oprogramowania-linux.txt) |
+| **[Restart pulpitu](src/badusb/linux/linux-desktop/README.md)** | BadUSB | Bez sudo. Cache miniatur, ikon i menu, restart menedzera plikow i panelu (KDE, GNOME na X11, Cinnamon, XFCE, MATE, Budgie, LXQt). | [`restart-pulpitu-linux.txt`](badusb/linux/restart-pulpitu-linux.txt) |
+| **[Reset kolejki drukarki](src/badusb/linux/linux-cups/README.md)** | BadUSB | CUPS (instalacja po potwierdzeniu), drukarki i zadania, czyszczenie kolejki, restart, wznowienie wstrzymanych drukarek; strona testowa po potwierdzeniu. | [`reset-drukarki-linux.txt`](badusb/linux/reset-drukarki-linux.txt) |
+| **[Test pamieci RAM](src/badusb/linux/linux-memtest/README.md)** | BadUSB | Moduly RAM, bledy EDAC i MCE; memtester teraz albo memtest86+ przy nastepnym starcie (instalacja po potwierdzeniu). | [`test-ramu-linux.txt`](badusb/linux/test-ramu-linux.txt) |
+| **[Reset dzwieku](src/badusb/linux/linux-audio/README.md)** | BadUSB | Karty ALSA, PipeWire/PulseAudio, glosnosc i wyciszenie, restart serwera dzwieku; pactl i firmware SOF instaluje po potwierdzeniu; ustawienia fabryczne i dzwiek testowy po potwierdzeniu. | [`reset-dzwieku-linux.txt`](badusb/linux/reset-dzwieku-linux.txt) |
+| **[Reset Bluetooth](src/badusb/linux/linux-bluetooth/README.md)** | BadUSB | BlueZ (instalacja po potwierdzeniu), rfkill, adapter, restart uslugi, ponowne zaladowanie btusb; usuniecie sparowanego urzadzenia po potwierdzeniu. | [`reset-bluetooth-linux.txt`](badusb/linux/reset-bluetooth-linux.txt) |
 
 ### Windows
 
@@ -146,6 +160,8 @@ pliku dla Flippera.
 | **[Naprawa Sklepu](src/badusb/windows/win-storefix/README.md)** | BadUSB | Bez administratora. Zegar, uslugi, wsreset, ponowna rejestracja Sklepu i jego skladnikow; brakujacy Sklep lub winget instaluje po potwierdzeniu; wszystkie aplikacje po potwierdzeniu. | [`naprawa-sklepu-windows.txt`](badusb/windows/naprawa-sklepu-windows.txt) |
 | **[Reset kolejki drukarki](src/badusb/windows/win-spooler/README.md)** | BadUSB | Prosi o administratora przez UAC. Drukarki i zadania, czyszczenie zawieszonej kolejki, restart bufora wydruku, strona testowa po potwierdzeniu. | [`reset-drukarki-windows.txt`](badusb/windows/reset-drukarki-windows.txt) |
 | **[Test pamieci RAM](src/badusb/windows/win-memtest/README.md)** | BadUSB | Prosi o administratora przez UAC. Moduly RAM, wyniki poprzednich testow z dziennika, zaplanowanie Diagnostyki pamieci przy restarcie po potwierdzeniu. | [`test-ramu-windows.txt`](badusb/windows/test-ramu-windows.txt) |
+| **[Reset dzwieku](src/badusb/windows/win-audio/README.md)** | BadUSB | Prosi o administratora przez UAC. Karty i urzadzenia audio, glosnosc i wyciszenie (wlaczenie po potwierdzeniu), restart Audiosrv i AudioEndpointBuilder; ponowne wlaczenie urzadzen z bledem i dzwiek testowy po potwierdzeniu. | [`reset-dzwieku-windows.txt`](badusb/windows/reset-dzwieku-windows.txt) |
+| **[Reset Bluetooth](src/badusb/windows/win-bluetooth/README.md)** | BadUSB | Prosi o administratora przez UAC. Adapter, uslugi Bluetooth (przywrocenie i restart); ponowne wlaczenie adaptera i usuniecie sparowanego urzadzenia po potwierdzeniu. | [`reset-bluetooth-windows.txt`](badusb/windows/reset-bluetooth-windows.txt) |
 
 ## Rekomendowana kolejnosc
 
@@ -175,12 +191,22 @@ albo `migawka-linux.txt`.
 | Brak internetu, strony sie nie laduja | Reset sieci |
 | Podejrzenie wirusa: reklamy, obce programy, dziwne zachowanie przegladarki | Skan antywirusowy -> Aktualizacja -> Skan antywirusowy (pelny) |
 | Niebieskie ekrany, losowe zawieszenia i restarty (Windows) | Test pamieci RAM -> Naprawa -> Aktualizacja |
+| Losowe zawieszenia, awarie jadra (kernel panic), restarty (macOS, Linux) | Test pamieci RAM -> Naprawa -> Aktualizacja |
 | Bledy systemu, programy sie nie uruchamiaja, uszkodzone pliki | Skan antywirusowy -> Naprawa |
 | Aktualizacje Windows koncza sie bledem lub wisza | Reset sieci (jesli sa problemy z internetem) -> Reset Windows Update -> Naprawa -> Aktualizacja |
+| Aktualizacje macOS sie nie pobieraja lub wisza | Reset sieci (jesli sa problemy z internetem) -> Reset aktualizacji -> Aktualizacja |
+| Aktualizacja lub instalacja pakietow konczy sie bledem (Linux) | Reset sieci (jesli sa problemy z internetem) -> Naprawa repozytoriow -> Naprawa -> Aktualizacja |
 | Naprawa (DISM) zglasza brak plikow zrodlowych (Windows) | Reset sieci -> Reset Windows Update -> Naprawa |
 | Sklep Microsoft lub aplikacje sie nie otwieraja | Naprawa Sklepu -> (gdy dalej zle) Reset Windows Update -> Naprawa |
+| App Store nie pobiera aplikacji (macOS) | Naprawa App Store -> (gdy dalej zle) Reset aktualizacji |
+| Centrum oprogramowania nie dziala (Linux) | Naprawa centrum oprogramowania -> (gdy dalej zle) Naprawa repozytoriow |
 | Zawieszony pasek zadan, menu Start, zle ikony (Windows) | Restart Eksploratora -> (gdy wraca) Naprawa |
+| Zawieszony Finder, Dock lub pasek menu, zle ikony (macOS) | Restart Findera i Docka -> (gdy wraca) Naprawa |
+| Zawieszony panel lub pulpit, zle ikony (Linux) | Restart pulpitu -> (gdy wraca) Aktualizacja -> Naprawa |
 | Wydruk wisi w kolejce | Reset kolejki drukarki |
+| Brak dzwieku | Reset dzwieku -> (gdy system nie widzi karty) Aktualizacja -> Diagnostyka |
+| Bluetooth nie dziala, urzadzenie nie chce sie polaczyc | Reset Bluetooth (z usunieciem i ponownym sparowaniem urzadzenia) |
+| Sluchawki Bluetooth polaczone, ale bez dzwieku | Reset Bluetooth -> Reset dzwieku |
 | Malo miejsca na dysku | Sprzatanie |
 | Wolny komputer | Diagnostyka -> Skan antywirusowy -> Sprzatanie -> Aktualizacja |
 
