@@ -89,7 +89,7 @@ Pliki `.gitkeep` sa nieszkodliwe, ale tez nie sa potrzebne.
 |---|---|---|---|
 | macOS | Spotlight (Cmd+Spacja) -> Terminal | ABC / U.S. / Polski Pro | aktualizacja prosi o haslo sudo – wpisujesz je sam |
 | Linux | Ctrl+Alt+T (w niektorych srodowiskach trzeba ustawic ten skrot) | US / Polski (programisty) | aktualizacja i czesc diagnostyki prosza o haslo sudo |
-| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja (i opcjonalnie diagnostyka) prosi o administratora oknem UAC – potwierdzasz sam |
+| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja, sprzatanie, naprawa (i opcjonalnie diagnostyka) prosza o administratora oknem UAC – potwierdzasz sam |
 
 Dluzsze skrypty (diagnostyka) sa wpisywane jako skompresowane dane base64,
 zapisywane do pliku i uruchamiane dopiero po sprawdzeniu sumy SHA-256 – jesli
@@ -124,6 +124,7 @@ pliku dla Flippera.
 | **[Diagnostyka](src/badusb/windows/win-hwtest/README.md)** | BadUSB | Aktualizacje, zabezpieczenia, CPU, RAM, dyski/SMART, bateria, GPU, ekrany, audio, kamera, sieci, sterowniki, dziennik zdarzen (WHEA, BSOD). | [`diagnostyka-windows.txt`](badusb/windows/diagnostyka-windows.txt) |
 | **[Aktualizacja](src/badusb/windows/win-update/README.md)** | BadUSB | Prosi o administratora przez UAC. Windows Update ze sterownikami, aplikacje przez winget, Sklep Microsoft, sygnatury Defendera, pytanie o restart. | [`aktualizacja-windows.txt`](badusb/windows/aktualizacja-windows.txt) |
 | **[Sprzatanie](src/badusb/windows/win-cleanup/README.md)** | BadUSB | Prosi o administratora przez UAC. Pliki tymczasowe, pobrane pliki Windows Update, Optymalizacja dostarczania, magazyn skladnikow (DISM), stare zrzuty awarii; kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. | [`sprzatanie-windows.txt`](badusb/windows/sprzatanie-windows.txt) |
+| **[Naprawa](src/badusb/windows/win-repair/README.md)** | BadUSB | Prosi o administratora przez UAC. Obraz systemu (DISM: skan, przy uszkodzeniach naprawa), pliki systemowe (`sfc /scannow` z wynikiem z CBS.log), skan dysku (`chkdsk /scan`); naprawa dysku przy restarcie po potwierdzeniu; pytanie o restart. | [`naprawa-windows.txt`](badusb/windows/naprawa-windows.txt) |
 
 ## Budowanie
 
