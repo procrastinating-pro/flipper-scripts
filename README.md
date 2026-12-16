@@ -161,3 +161,9 @@ Jesli skrypty Ci sie przydaly, mozesz wesprzec projekt przez
 ## Uwaga
 
 Skrypty sa przeznaczone do uzytku na wlasnym sprzecie lub za zgoda wlasciciela.
+
+## Licencja
+
+[MIT](LICENSE) – mozesz uzywac, zmieniac i rozpowszechniac skrypty (takze
+komercyjnie), zachowujac informacje o autorze i licencji. Skrypty sa
+udostepniane bez gwarancji.
