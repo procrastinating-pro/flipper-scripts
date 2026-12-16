@@ -15,7 +15,7 @@ sterownikow albo naprawa. Skrypt wybiera narzedzie, ktore jest w systemie:
 |---|---|
 | rpm-ostree (Silverblue, Kinoite) | pokazuje wdrozenia i po potwierdzeniu przypina biezace (`ostree admin pin 0`) |
 | Snapper z konfiguracja `root` (openSUSE, czesto Btrfs) | `snapper create --cleanup-algorithm number` z Twoim opisem |
-| Timeshift (Ubuntu, Mint, Fedora, Arch...) | `timeshift --create --tags O`; gdy nie jest skonfigurowany – po potwierdzeniu ustawienia domyslne (Btrfs: tryb BTRFS, inaczej RSYNC na dysku systemowym) |
+| Timeshift (Ubuntu, Mint, Fedora, Arch...) | `timeshift --create`; gdy nie jest skonfigurowany – po potwierdzeniu zapisuje wlasne ustawienia (Btrfs: tryb BTRFS, inaczej RSYNC na dysku systemowym; bez katalogow domowych, bez harmonogramu). Gdy istniejace ustawienia obejmuja katalog domowy albo maja automatyczne migawki – ostrzega i proponuje to wylaczyc |
 | brak narzedzia | proponuje **instalacje Timeshift** (na openSUSE podpowiada Snappera) |
 
 Opis migawki podajesz sam (Enter = `Migawka reczna <data i godzina>`). Skrypt sprawdza, ze
@@ -38,7 +38,9 @@ Wspolny generator dla Linuxa: [`../sh-payload.sh`](../sh-payload.sh).
 - Skrot **Ctrl+Alt+T** musi otwierac terminal (w niektorych srodowiskach trzeba go ustawic).
 - Uklad klawiatury: **US** albo **Polski (programisty)**.
 - Obslugiwane menedzery pakietow: apt, dnf, pacman, zypper, apk; systemy rpm-ostree czesciowo.
-- Migawki nie obejmuja katalogu domowego – to nie jest kopia zapasowa Twoich plikow.
+- Migawki nie obejmuja katalogu domowego – to nie jest kopia zapasowa Twoich plikow. Domyslne
+  ustawienia Timeshift z wiersza polecen (Ubuntu 24.04) wlaczaja katalog domowy i codzienne
+  migawki – dlatego skrypt zapisuje ustawienia sam, zanim Timeshift zrobi to po swojemu.
 - Tryb RSYNC na ext4: pierwsza migawka trwa kilka–kilkanascie minut i zajmuje kilka–kilkanascie
   GB. Lepiej trzymac ja na innym dysku (Timeshift > Ustawienia > Lokalizacja).
 - Alpine: brak Timeshift w repozytoriach – skrypt tylko o tym informuje.

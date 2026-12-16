@@ -102,21 +102,83 @@ fi
 
 echo
 echo "Narzedzie: Timeshift"
-lista=$(sudo timeshift --list 2>&1)
-if printf '%s' "$lista" | grep -qiE 'not configured|first run|select.*device|no snapshots on this device|device.*not.*(found|mounted)'; then
+tryb=()
+# Konfiguracje sprawdzamy przed pierwszym "timeshift --list": Timeshift przy pierwszym uruchomieniu
+# z wiersza polecen sam zapisuje ustawienia - na Ubuntu 24.04 (Timeshift 24.01) z codziennym harmonogramem i katalogiem domowym
+# (exclude "+ /home/<uzytkownik>/**"), co na ext4 kopiuje caly /home na dysk systemowy.
+cfg=/etc/timeshift/timeshift.json
+if ! sudo test -s "$cfg" || sudo grep -qE '"do_first_run"[[:space:]]*:[[:space:]]*"true"|"backup_device_uuid"[[:space:]]*:[[:space:]]*""' "$cfg"; then
   echo "Timeshift nie jest jeszcze skonfigurowany."
+  uuid=$(findmnt -n -o UUID /)
+  [ -n "$uuid" ] || koniec "BLAD: nie znaleziono UUID systemu plikow / - skonfiguruj Timeshift w programie." 1
   if [ "$root_fs" = btrfs ]; then
-    echo "System plikow Btrfs - zostanie uzyty tryb BTRFS (migawki na tym samym dysku)."
-    tryb=(--btrfs)
+    echo "System plikow Btrfs - zostanie uzyty tryb BTRFS (migawki na tym samym dysku, kilka sekund)."
+    tryb=(--btrfs); btrfs=true
   else
-    echo "Zostanie uzyty tryb RSYNC z kopia na dysku systemowym (domyslne ustawienia Timeshift)."
+    echo "Zostanie uzyty tryb RSYNC z kopia na dysku systemowym."
     echo "Lepiej: kopia na innym dysku - skonfiguruj ja w programie Timeshift (Ustawienia > Lokalizacja)."
-    tryb=(--rsync)
+    tryb=(--rsync); btrfs=false
   fi
-  pytaj "Kontynuowac z ustawieniami domyslnymi?" || koniec "Skonfiguruj Timeshift w programie i uruchom skrypt ponownie." 1
+  echo "Ustawienia: bez katalogow domowych i /root, bez automatycznego harmonogramu (tylko reczne migawki)."
+  pytaj "Zapisac te ustawienia i kontynuowac?" || koniec "Skonfiguruj Timeshift w programie i uruchom skrypt ponownie." 1
+  sudo mkdir -p /etc/timeshift
+  sudo tee "$cfg" >/dev/null <<EOF || koniec "BLAD: nie udalo sie zapisac $cfg" 1
+{
+  "backup_device_uuid" : "$uuid",
+  "parent_device_uuid" : "",
+  "do_first_run" : "false",
+  "btrfs_mode" : "$btrfs",
+  "include_btrfs_home_for_backup" : "false",
+  "include_btrfs_home_for_restore" : "false",
+  "stop_cron_emails" : "true",
+  "schedule_monthly" : "false",
+  "schedule_weekly" : "false",
+  "schedule_daily" : "false",
+  "schedule_hourly" : "false",
+  "schedule_boot" : "false",
+  "count_monthly" : "2",
+  "count_weekly" : "3",
+  "count_daily" : "5",
+  "count_hourly" : "6",
+  "count_boot" : "5",
+  "exclude" : [
+    "/root/**",
+    "/home/*/**"
+  ],
+  "exclude-apps" : []
+}
+EOF
 else
-  tryb=()
+  # Istniejace ustawienia: ostrzez, gdy obejmuja katalog domowy (na ext4 to setki GB na dysku systemowym)
+  if sudo grep -qE '"\+ /(home|root)/' "$cfg"; then
+    echo
+    echo "UWAGA: ustawienia Timeshift obejmuja katalog domowy:"
+    sudo grep -E '"\+ /(home|root)/' "$cfg" | sed 's/^[[:space:]]*/   /'
+    echo "Kazda migawka kopiuje wtedy Twoje pliki na ten sam dysk - to nie jest kopia zapasowa."
+    if pytaj "Wylaczyc katalog domowy z migawek?"; then
+      sudo sed -i -E 's#"\+ (/(home|root)/[^"]*)"#"\1"#' "$cfg" || koniec "BLAD: nie udalo sie zmienic $cfg" 1
+      echo "Katalog domowy wylaczony z migawek."
+    fi
+  fi
+  harm=$(sudo grep -oE '"schedule_(monthly|weekly|daily|hourly|boot)"[[:space:]]*:[[:space:]]*"true"' "$cfg" | sed -E 's/"schedule_([a-z]+)".*/\1/' | tr '\n' ' ')
+  if [ -n "$harm" ]; then
+    echo
+    echo "Timeshift tworzy tez migawki automatycznie: $harm"
+    echo "(sprawdzane co godzine; na ext4 kazda taka migawka obciaza dysk)."
+    if pytaj "Wylaczyc automatyczne migawki (zostana tylko reczne)?"; then
+      sudo sed -i -E 's/("schedule_[a-z]+"[[:space:]]*:[[:space:]]*)"true"/\1"false"/' "$cfg" || koniec "BLAD: nie udalo sie zmienic $cfg" 1
+      echo "Automatyczne migawki wylaczone."
+    fi
+  fi
 fi
+# Trwajaca migawka (np. automatyczna z harmonogramu) - druga naraz by sie nie udala
+if pgrep -x timeshift >/dev/null; then
+  echo
+  echo "UWAGA: Timeshift juz pracuje (inna migawka w toku):"
+  pgrep -a -x timeshift | sed 's/^/   /'
+  koniec "Poczekaj, az skonczy, albo zatrzymaj go: sudo pkill -x timeshift" 1
+fi
+lista=$(sudo timeshift --list 2>&1)
 opis
 przed=$(printf '%s\n' "$lista" | grep -cE '^[0-9]+[[:space:]]+>')
 echo

@@ -201,7 +201,9 @@ Uwagi (Linux, Ubuntu 24.04):
    konca, kwarantanna wybranych plikow, traktowanie obrazow kontenerow.
 2. Uruchomiony tylko test polaczenia (bez sudo); sam reset – do testu.
 3. Ext4: instalacja Timeshift po potwierdzeniu dziala. Poprawione: Timeshift 24.01 odrzucal
-   `--tags O`, przez co migawka nie powstawala. Utworzenie migawki po poprawce – do testu.
+   `--tags O`, przez co migawka nie powstawala; domyslne ustawienia Timeshift wlaczaly katalog
+   domowy i codzienne migawki (kopia setek GB na dysk systemowy) - skrypt zapisuje teraz
+   wlasne ustawienia i ostrzega o takich istniejacych. Utworzenie migawki po poprawce – do testu.
 
 Jesli uruchomisz skrypt oznaczony "do testu", zglos wynik (dziala / blad z komunikatem) w
 zakladce Issues na GitHubie.
