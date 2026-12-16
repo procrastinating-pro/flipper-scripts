@@ -9,8 +9,11 @@ export PATH="$PATH:/usr/local/sbin:/usr/sbin:/sbin"
 [ -r /etc/os-release ] && . /etc/os-release
 echo "== Skan antywirusowy: ${PRETTY_NAME:-Linux} =="
 bledy=0
-log=$(mktemp /tmp/skan-av.XXXXXX)
-trap 'rm -f "$log"' EXIT
+# Log w prywatnym katalogu, nie gotowy plik w /tmp: clamscan dziala przez sudo, a ochrona
+# fs.protected_regular (Ubuntu i inne) nie pozwala nawet rootowi pisac do cudzego pliku w /tmp
+tmpd=$(mktemp -d /tmp/skan-av.XXXXXX) || exit 1
+log="$tmpd/clamscan.log"
+trap 'rm -rf "$tmpd"' EXIT
 
 pytaj() {
   printf '%s [t/N]: ' "$1"
@@ -28,8 +31,14 @@ elif command -v apk >/dev/null; then pm=apk
 fi
 zainstaluj() {
   case "$pm" in
-    apt) sudo apt-get update -qq && sudo apt-get install -y "$@" ;;
-    dnf) sudo dnf install -y "$@" ;;
+    apt)
+      # Jedno zepsute repozytorium (np. stare PPA) nie moze blokowac instalacji z pozostalych
+      if ! sudo apt-get update -qq; then
+        echo "   UWAGA: czesc repozytoriow nie dziala (wyzej) - instaluje z pozostalych."
+        echo "   Naprawa repozytoriow: naprawa-repozytoriow-linux.txt"
+      fi
+      sudo apt-get install -y "$@" ;;
+    dnf) sudo dnf install -y --setopt=skip_if_unavailable=True "$@" ;;
     pacman) sudo pacman -S --needed --noconfirm "$@" ;;
     zypper) sudo zypper --non-interactive install "$@" ;;
     apk) sudo apk add "$@" ;;
@@ -124,7 +133,11 @@ if [ "$clam" -eq 1 ]; then
     case "$kod" in
       0) echo "   Nie wykryto zagrozen" ;;
       1) ;;
-      *) echo "   UWAGA: clamscan zakonczyl sie kodem $kod (czesc plikow nie dala sie sprawdzic)" ;;
+      *) if [ -e "$log" ]; then
+           echo "   UWAGA: clamscan zakonczyl sie kodem $kod (czesc plikow nie dala sie sprawdzic)"
+         else
+           echo "   BLAD: skan sie nie wykonal (clamscan kod $kod, komunikat wyzej)"
+         fi ;;
     esac
     # Linie logu: "/sciezka/plik: Nazwa.Zagrozenia FOUND"
     znalezione=$(sed -n 's/: [^:]* FOUND$//p' "$log" | sort -u)

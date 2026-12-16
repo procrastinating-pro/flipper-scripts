@@ -26,8 +26,14 @@ elif command -v apk >/dev/null; then pm=apk
 fi
 zainstaluj() {
   case "$pm" in
-    apt) sudo apt-get update -qq && sudo apt-get install -y "$@" ;;
-    dnf) sudo dnf install -y "$@" ;;
+    apt)
+      # Jedno zepsute repozytorium (np. stare PPA) nie moze blokowac instalacji z pozostalych
+      if ! sudo apt-get update -qq; then
+        echo "   UWAGA: czesc repozytoriow nie dziala (wyzej) - instaluje z pozostalych."
+        echo "   Naprawa repozytoriow: naprawa-repozytoriow-linux.txt"
+      fi
+      sudo apt-get install -y "$@" ;;
+    dnf) sudo dnf install -y --setopt=skip_if_unavailable=True "$@" ;;
     pacman) sudo pacman -S --needed --noconfirm "$@" ;;
     zypper) sudo zypper --non-interactive install "$@" ;;
     *) echo "   zainstaluj recznie: $*"; return 1 ;;

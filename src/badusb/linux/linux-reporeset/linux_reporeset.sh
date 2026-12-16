@@ -24,8 +24,14 @@ elif command -v apk >/dev/null; then pm=apk
 fi
 zainstaluj() {
   case "$pm" in
-    apt) sudo apt-get update -qq && sudo apt-get install -y "$@" ;;
-    dnf) sudo dnf install -y "$@" ;;
+    apt)
+      # Jedno zepsute repozytorium (np. stare PPA) nie moze blokowac instalacji z pozostalych
+      if ! sudo apt-get update -qq; then
+        echo "   UWAGA: czesc repozytoriow nie dziala (wyzej) - instaluje z pozostalych."
+        echo "   Naprawa repozytoriow: naprawa-repozytoriow-linux.txt"
+      fi
+      sudo apt-get install -y "$@" ;;
+    dnf) sudo dnf install -y --setopt=skip_if_unavailable=True "$@" ;;
     pacman) sudo pacman -S --needed --noconfirm "$@" ;;
     zypper) sudo zypper --non-interactive install "$@" ;;
     apk) sudo apk add "$@" ;;
@@ -69,11 +75,31 @@ else
   echo "   UWAGA: brak DNS - najpierw napraw siec (reset-sieci-linux.txt)"
 fi
 
+# Blokady apt/dpkg trzyma tylko trwajaca instalacja. Nie wystarczy nazwa procesu:
+# unattended-upgrade-shutdown dziala stale, czeka na wylaczenie komputera i nic nie blokuje.
+apt_zajety() {
+  if command -v fuser >/dev/null; then
+    sudo fuser /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock /var/lib/apt/lists/lock /var/cache/apt/archives/lock >/dev/null 2>&1
+  else
+    pgrep -x 'apt|apt-get|aptitude|dpkg' >/dev/null || pgrep -f '/usr/bin/unattended-upgrade( |$)' >/dev/null
+  fi
+}
+apt_czekaj() {
+  apt_zajety || return 0
+  echo "   trwa inna instalacja (apt/dpkg, np. automatyczne aktualizacje) - czekam, az sie skonczy (do 10 minut)..."
+  local i=0
+  while apt_zajety; do
+    i=$((i+1)); [ "$i" -gt 60 ] && return 1
+    sleep 10
+  done
+  echo "   inna instalacja zakonczona - kontynuuje"
+}
+
 case "$pm" in
 # ------------------------------------------------ APT ---
 apt)
-  if pgrep -x 'apt|apt-get|dpkg|unattended-upgr' >/dev/null; then
-    echo "UWAGA: trwa inna instalacja (apt/dpkg) - poczekaj i uruchom skrypt ponownie"; exit 1
+  if ! apt_czekaj; then
+    echo "UWAGA: inna instalacja (apt/dpkg) nadal trwa - poczekaj, az sie skonczy, i uruchom skrypt ponownie"; exit 1
   fi
   echo
   echo "-> Odswiezanie list pakietow (apt-get update)"
