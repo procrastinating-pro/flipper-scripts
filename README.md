@@ -152,6 +152,11 @@ Pliki w `badusb/` sa generowane ze zrodel w `src/`. Po zmianie zrodla:
 3. Dopisz skrypt do tabeli swojego systemu w sekcji **Skrypty** (typ: BadUSB, Sub-GHz,
    NFC, Infrared, RFID, iButton).
 
+## Wsparcie
+
+Jesli skrypty Ci sie przydaly, mozesz wesprzec projekt przez
+[GitHub Sponsors](https://github.com/sponsors/procrastinating-pro).
+
 ## Uwaga
 
 Skrypty sa przeznaczone do uzytku na wlasnym sprzecie lub za zgoda wlasciciela.
