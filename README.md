@@ -133,7 +133,7 @@ pliku dla Flippera.
 | **[Naprawa](src/badusb/linux/linux-repair/README.md)** | BadUSB | Przerwane instalacje (dpkg/dnf/pacman/zypper), integralnosc plikow pakietow i ich ponowna instalacja po potwierdzeniu, bledy systemu plikow, SMART, nieudane uslugi, Flatpak; brakujace debsums/smartmontools instaluje po potwierdzeniu. | [`naprawa-linux.txt`](badusb/linux/naprawa-linux.txt) |
 | **[Reset sieci](src/badusb/linux/linux-netreset/README.md)** | BadUSB | Test polaczenia, lekki reset (rfkill, cache DNS i ARP, restart NetworkManagera / systemd-networkd), ponowny test; pelny reset kart (unbind/bind sterownika) po potwierdzeniu. | [`reset-sieci-linux.txt`](badusb/linux/reset-sieci-linux.txt) |
 | **[Raporty do pliku](src/badusb/linux/linux-reports/README.md)** | BadUSB | System, sprzet (inxi, lspci, lsusb, sensors), dyski i SMART, pakiety, aktualizacje, uslugi, siec, bledy z dziennika i dmesg, coredumpy – do folderu i .tar.gz; brakujace narzedzia instaluje po potwierdzeniu. | [`raporty-linux.txt`](badusb/linux/raporty-linux.txt) |
-| **[Skan antywirusowy](src/badusb/linux/linux-avscan/README.md)** | BadUSB | ClamAV (instalacja po potwierdzeniu), aktualizacja sygnatur, skan szybki / katalog domowy / caly system, kwarantanna po potwierdzeniu; test rootkitow rkhunter po potwierdzeniu. | [`skan-av-linux.txt`](badusb/linux/skan-av-linux.txt) |
+| **[Skan antywirusowy](src/badusb/linux/linux-avscan/README.md)** | BadUSB | ClamAV (instalacja po potwierdzeniu), aktualizacja sygnatur, skan szybki / katalog domowy / caly system (wielowatkowo przez demona ClamAV, instalacja po potwierdzeniu), kwarantanna wybranych plikow (bez plikow z obrazow kontenerow); test rootkitow rkhunter po potwierdzeniu. | [`skan-av-linux.txt`](badusb/linux/skan-av-linux.txt) |
 | **[Migawka systemu](src/badusb/linux/linux-snapshot/README.md)** | BadUSB | Snapper, Timeshift albo przypiecie wdrozenia rpm-ostree; brak narzedzia – instalacja Timeshift po potwierdzeniu; sprawdzenie, ze migawka powstala. | [`migawka-linux.txt`](badusb/linux/migawka-linux.txt) |
 | **[Naprawa repozytoriow](src/badusb/linux/linux-reporeset/README.md)** | BadUSB | Zegar, miejsce, DNS; apt/dnf/pacman/zypper/apk/rpm-ostree: odswiezenie list pakietow, uszkodzone listy, klucze, mirrory (reflector – instalacja po potwierdzeniu); wylaczenie niedzialajacych repozytoriow zewnetrznych po potwierdzeniu. | [`naprawa-repozytoriow-linux.txt`](badusb/linux/naprawa-repozytoriow-linux.txt) |
 | **[Naprawa centrum oprogramowania](src/badusb/linux/linux-swcenter/README.md)** | BadUSB | GNOME Software, Discover, Snap Store, Menedzer programow: cache, naprawa Flatpaka (Flathub po potwierdzeniu), PackageKit, AppStream; zawieszone operacje Snap po potwierdzeniu. | [`naprawa-centrum-oprogramowania-linux.txt`](badusb/linux/naprawa-centrum-oprogramowania-linux.txt) |
@@ -194,8 +194,11 @@ na prawdziwym komputerze**.
 
 Uwagi (Linux, Ubuntu 24.04):
 
-1. Instalacja ClamAV po potwierdzeniu dziala. Poprawione: zepsute repozytorium (stare PPA)
-   blokowalo instalacje, a `clamscan` nie mogl zapisac logu w `/tmp`. Skan po poprawce – do testu.
+1. Dziala: instalacja ClamAV i demona ClamAV po potwierdzeniu, skan wielowatkowy (skan szybki
+   przerwany po 7 min), skan calego systemu na jednym rdzeniu (przerwany po 104 min).
+   Poprawione: zepsute repozytorium (stare PPA) blokowalo instalacje, log skanu nie dal sie
+   zapisac ani odczytac, przerwany skan konczyl sie napisem "Gotowe". Do testu: pelny skan do
+   konca, kwarantanna wybranych plikow, traktowanie obrazow kontenerow.
 2. Uruchomiony tylko test polaczenia (bez sudo); sam reset – do testu.
 3. Sprawdzenie warunkow (zegar, miejsce, DNS) dziala. Poprawiony falszywy alarm "trwa inna
    instalacja". Dalsza czesc – do testu.
