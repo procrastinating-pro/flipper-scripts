@@ -20,6 +20,8 @@ src/               zrodla i generatory - NIE kopiowac na Flippera
     build.sh       generuje plik w badusb/<system>/
     README.md      opis skryptu
   badusb/windows/ps-payload.sh   wspolny generator dla skryptow PowerShell
+  badusb/linux/sh-payload.sh     wspolny generator dla dluzszych skryptow Linuxa
+  badusb/macos/sh-payload.sh     wspolny generator dla dluzszych skryptow macOS
 ```
 
 ## Instalacja na Flipperze
@@ -87,11 +89,11 @@ Pliki `.gitkeep` sa nieszkodliwe, ale tez nie sa potrzebne.
 
 | System | Jak Flipper otwiera terminal | Uklad klawiatury | Uprawnienia |
 |---|---|---|---|
-| macOS | Spotlight (Cmd+Spacja) -> Terminal | ABC / U.S. / Polski Pro | aktualizacja prosi o haslo sudo – wpisujesz je sam |
-| Linux | Ctrl+Alt+T (w niektorych srodowiskach trzeba ustawic ten skrot) | US / Polski (programisty) | aktualizacja i czesc diagnostyki prosza o haslo sudo |
-| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja, sprzatanie, naprawa, resety sieci i Windows Update, skan antywirusowy, punkt przywracania (opcjonalnie diagnostyka i raporty) prosza o administratora oknem UAC – potwierdzasz sam |
+| macOS | Spotlight (Cmd+Spacja) -> Terminal | ABC / U.S. / Polski Pro | aktualizacja, naprawa, resety i migawka prosza o haslo sudo (raporty opcjonalnie) – wpisujesz je sam |
+| Linux | Ctrl+Alt+T (w niektorych srodowiskach trzeba ustawic ten skrot) | US / Polski (programisty) | wiekszosc skryptow prosi o haslo sudo (diagnostyka i raporty czesciowo) – wpisujesz je sam |
+| Windows | Win+R -> `powershell` | Polski (programisty) / US | aktualizacja, sprzatanie, naprawa, resety sieci i Windows Update, skan antywirusowy, punkt przywracania, reset drukarki, test RAM (opcjonalnie diagnostyka i raporty) prosza o administratora oknem UAC – potwierdzasz sam |
 
-Dluzsze skrypty (diagnostyka) sa wpisywane jako skompresowane dane base64,
+Dluzsze skrypty (diagnostyka, naprawa, resety, raporty, skany, migawki) sa wpisywane jako skompresowane dane base64,
 zapisywane do pliku i uruchamiane dopiero po sprawdzeniu sumy SHA-256 – jesli
 przy wpisywaniu zgubi sie znak, skrypt sie nie uruchomi i wypisze blad.
 Krotkie skrypty (aktualizacja macOS i Linuxa) sa wpisywane zwyklym tekstem.
@@ -108,6 +110,11 @@ pliku dla Flippera.
 | **[Diagnostyka](src/badusb/macos/mac-hwtest/README.md)** | BadUSB | Test podzespolow zalezny od wykrytego sprzetu: CPU, RAM, dyski, bateria, Wi-Fi/siec, GPU, ekran, audio, kamera, klawiatura. | [`diagnostyka-mac.txt`](badusb/macos/diagnostyka-mac.txt) |
 | **[Aktualizacja](src/badusb/macos/mac-update/README.md)** | BadUSB | Homebrew, aplikacje z App Store (przez `mas`), poprawki macOS (bez przechodzenia na nowa wersje systemu), pytanie o restart. | [`aktualizacja-mac.txt`](badusb/macos/aktualizacja-mac.txt) |
 | **[Sprzatanie](src/badusb/macos/mac-cleanup/README.md)** | BadUSB | Homebrew, dane Xcode (DerivedData, symulatory), podglad Quick Look, stare logi; cache aplikacji i kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. | [`sprzatanie-mac.txt`](badusb/macos/sprzatanie-mac.txt) |
+| **[Naprawa](src/badusb/macos/mac-repair/README.md)** | BadUSB | Sprawdzenie dysku na zywo i SMART, stan SIP i Gatekeepera; po potwierdzeniu: uprawnienia w katalogu domowym, baza "Otworz za pomoca", Spotlight, cache czcionek i DNS, zadania konserwacyjne; instrukcja Pierwszej pomocy w trybie odzyskiwania. | [`naprawa-mac.txt`](badusb/macos/naprawa-mac.txt) |
+| **[Reset sieci](src/badusb/macos/mac-netreset/README.md)** | BadUSB | Test polaczenia, lekki reset (cache DNS, DHCP, Wi-Fi), ponowny test; pelny reset konfiguracji sieci po potwierdzeniu, z kopia na pulpicie. | [`reset-sieci-mac.txt`](badusb/macos/reset-sieci-mac.txt) |
+| **[Raporty do pliku](src/badusb/macos/mac-reports/README.md)** | BadUSB | system_profiler (bez numerow seryjnych), dyski, bateria, aplikacje, autostart, procesy, siec, aktualizacje, zabezpieczenia, bledy z dziennika, raporty awarii – do folderu i ZIP-a na pulpicie. | [`raporty-mac.txt`](badusb/macos/raporty-mac.txt) |
+| **[Skan antywirusowy](src/badusb/macos/mac-avscan/README.md)** | BadUSB | XProtect, Gatekeeper, autostart spoza Apple z podpisami; skan ClamAV do wyboru (instalacja ClamAV i Homebrew po potwierdzeniu); kwarantanna po potwierdzeniu. | [`skan-av-mac.txt`](badusb/macos/skan-av-mac.txt) |
+| **[Migawka systemu](src/badusb/macos/mac-snapshot/README.md)** | BadUSB | Lokalna migawka APFS (tmutil) ze sprawdzeniem, stan Time Machine, pelna kopia po potwierdzeniu, instrukcja przywracania. | [`migawka-mac.txt`](badusb/macos/migawka-mac.txt) |
 
 ### Linux
 
@@ -116,6 +123,11 @@ pliku dla Flippera.
 | **[Diagnostyka](src/badusb/linux/linux-hwtest/README.md)** | BadUSB | Uslugi, aktualizacje, CPU z temperaturami, RAM, dyski/SMART, bateria, GPU, ekrany, audio, kamera, sieci, log jadra (MCE, bledy I/O). | [`diagnostyka-linux.txt`](badusb/linux/diagnostyka-linux.txt) |
 | **[Aktualizacja](src/badusb/linux/linux-update/README.md)** | BadUSB | Wykrywa apt/dnf/rpm-ostree/pacman/zypper/apk, aktualizuje tez Flatpak i Snap, informuje o potrzebie restartu. | [`aktualizacja-linux.txt`](badusb/linux/aktualizacja-linux.txt) |
 | **[Sprzatanie](src/badusb/linux/linux-cleanup/README.md)** | BadUSB | Cache i nieuzywane pakiety (apt/dnf/rpm-ostree/pacman/zypper), stare logi, nieuzywane Flatpaki i stare wersje Snapow, miniatury; kosz po potwierdzeniu; podsumowanie zwolnionego miejsca. | [`sprzatanie-linux.txt`](badusb/linux/sprzatanie-linux.txt) |
+| **[Naprawa](src/badusb/linux/linux-repair/README.md)** | BadUSB | Przerwane instalacje (dpkg/dnf/pacman/zypper), integralnosc plikow pakietow i ich ponowna instalacja po potwierdzeniu, bledy systemu plikow, SMART, nieudane uslugi, Flatpak; brakujace debsums/smartmontools instaluje po potwierdzeniu. | [`naprawa-linux.txt`](badusb/linux/naprawa-linux.txt) |
+| **[Reset sieci](src/badusb/linux/linux-netreset/README.md)** | BadUSB | Test polaczenia, lekki reset (rfkill, cache DNS i ARP, restart NetworkManagera / systemd-networkd), ponowny test; pelny reset kart (unbind/bind sterownika) po potwierdzeniu. | [`reset-sieci-linux.txt`](badusb/linux/reset-sieci-linux.txt) |
+| **[Raporty do pliku](src/badusb/linux/linux-reports/README.md)** | BadUSB | System, sprzet (inxi, lspci, lsusb, sensors), dyski i SMART, pakiety, aktualizacje, uslugi, siec, bledy z dziennika i dmesg, coredumpy – do folderu i .tar.gz; brakujace narzedzia instaluje po potwierdzeniu. | [`raporty-linux.txt`](badusb/linux/raporty-linux.txt) |
+| **[Skan antywirusowy](src/badusb/linux/linux-avscan/README.md)** | BadUSB | ClamAV (instalacja po potwierdzeniu), aktualizacja sygnatur, skan szybki / katalog domowy / caly system, kwarantanna po potwierdzeniu; test rootkitow rkhunter po potwierdzeniu. | [`skan-av-linux.txt`](badusb/linux/skan-av-linux.txt) |
+| **[Migawka systemu](src/badusb/linux/linux-snapshot/README.md)** | BadUSB | Snapper, Timeshift albo przypiecie wdrozenia rpm-ostree; brak narzedzia – instalacja Timeshift po potwierdzeniu; sprawdzenie, ze migawka powstala. | [`migawka-linux.txt`](badusb/linux/migawka-linux.txt) |
 
 ### Windows
 
@@ -130,6 +142,60 @@ pliku dla Flippera.
 | **[Skan antywirusowy](src/badusb/windows/win-avscan/README.md)** | BadUSB | Prosi o administratora przez UAC. Stan Microsoft Defendera, aktualizacja sygnatur, skan szybki / pelny / offline do wyboru, lista wykrytych zagrozen; usuwanie pozostalych po potwierdzeniu; pytanie o restart. | [`skan-av-windows.txt`](badusb/windows/skan-av-windows.txt) |
 | **[Punkt przywracania](src/badusb/windows/win-restorepoint/README.md)** | BadUSB | Prosi o administratora przez UAC. Stan ochrony systemu (wlaczenie po potwierdzeniu), punkt przywracania z wlasnym opisem (takze gdy w ciagu 24 h byl juz inny), sprawdzenie, ze powstal, lista ostatnich punktow. | [`punkt-przywracania-windows.txt`](badusb/windows/punkt-przywracania-windows.txt) |
 | **[Raporty do pliku](src/badusb/windows/win-reports/README.md)** | BadUSB | Prosi o administratora przez UAC (bez niego zbiera, co moze). systeminfo, msinfo32, dxdiag, dyski/SMART, sterowniki, programy, autostart, siec i Wi-Fi, aktualizacje, zabezpieczenia, bledy z dziennikow, bateria i energia, minidumpy – do folderu i ZIP-a na pulpicie. | [`raporty-windows.txt`](badusb/windows/raporty-windows.txt) |
+| **[Restart Eksploratora](src/badusb/windows/win-explorer/README.md)** | BadUSB | Bez administratora. Restart Eksploratora, menu Start i wyszukiwania, odbudowa bufora ikon i miniatur. | [`restart-eksploratora-windows.txt`](badusb/windows/restart-eksploratora-windows.txt) |
+| **[Naprawa Sklepu](src/badusb/windows/win-storefix/README.md)** | BadUSB | Bez administratora. Zegar, uslugi, wsreset, ponowna rejestracja Sklepu i jego skladnikow; brakujacy Sklep lub winget instaluje po potwierdzeniu; wszystkie aplikacje po potwierdzeniu. | [`naprawa-sklepu-windows.txt`](badusb/windows/naprawa-sklepu-windows.txt) |
+| **[Reset kolejki drukarki](src/badusb/windows/win-spooler/README.md)** | BadUSB | Prosi o administratora przez UAC. Drukarki i zadania, czyszczenie zawieszonej kolejki, restart bufora wydruku, strona testowa po potwierdzeniu. | [`reset-drukarki-windows.txt`](badusb/windows/reset-drukarki-windows.txt) |
+| **[Test pamieci RAM](src/badusb/windows/win-memtest/README.md)** | BadUSB | Prosi o administratora przez UAC. Moduly RAM, wyniki poprzednich testow z dziennika, zaplanowanie Diagnostyki pamieci przy restarcie po potwierdzeniu. | [`test-ramu-windows.txt`](badusb/windows/test-ramu-windows.txt) |
+
+## Rekomendowana kolejnosc
+
+Nazwy skryptow sa wspolne dla wszystkich systemow. Ten sam krok to na kazdym systemie
+odpowiedni plik, np. "migawka" to `punkt-przywracania-windows.txt`, `migawka-mac.txt`
+albo `migawka-linux.txt`.
+
+### Regularna konserwacja (np. raz w miesiacu)
+
+1. **Diagnostyka** – sprawdz, czy nic sie nie psuje (dysk, bateria, bledy w dzienniku).
+2. **Migawka / punkt przywracania** – zabezpieczenie przed aktualizacja.
+3. **Aktualizacja**.
+4. **Sprzatanie** – na koncu, bo usuwa tez pliki pobrane przez aktualizacje.
+
+### Gdy cos nie dziala
+
+1. **Diagnostyka** – zeby wiedziec, czego szukac.
+2. **Raporty do pliku** – jesli pomaga Ci ktos zdalnie. Zrob je przed naprawami i sprzataniem,
+   bo te usuwaja slady problemu (np. sprzatanie kasuje stare zrzuty awarii).
+3. **Migawka / punkt przywracania** – przed kazda zmiana w systemie.
+4. Skrypt pasujacy do objawu (tabela nizej).
+5. **Aktualizacja** – czesto sama usuwa przyczyne; po naprawie uruchom ja ponownie.
+6. **Diagnostyka** jeszcze raz – zeby sprawdzic, czy problem zniknal.
+
+| Objaw | Skrypty w tej kolejnosci |
+|---|---|
+| Brak internetu, strony sie nie laduja | Reset sieci |
+| Podejrzenie wirusa: reklamy, obce programy, dziwne zachowanie przegladarki | Skan antywirusowy -> Aktualizacja -> Skan antywirusowy (pelny) |
+| Niebieskie ekrany, losowe zawieszenia i restarty (Windows) | Test pamieci RAM -> Naprawa -> Aktualizacja |
+| Bledy systemu, programy sie nie uruchamiaja, uszkodzone pliki | Skan antywirusowy -> Naprawa |
+| Aktualizacje Windows koncza sie bledem lub wisza | Reset sieci (jesli sa problemy z internetem) -> Reset Windows Update -> Naprawa -> Aktualizacja |
+| Naprawa (DISM) zglasza brak plikow zrodlowych (Windows) | Reset sieci -> Reset Windows Update -> Naprawa |
+| Sklep Microsoft lub aplikacje sie nie otwieraja | Naprawa Sklepu -> (gdy dalej zle) Reset Windows Update -> Naprawa |
+| Zawieszony pasek zadan, menu Start, zle ikony (Windows) | Restart Eksploratora -> (gdy wraca) Naprawa |
+| Wydruk wisi w kolejce | Reset kolejki drukarki |
+| Malo miejsca na dysku | Sprzatanie |
+| Wolny komputer | Diagnostyka -> Skan antywirusowy -> Sprzatanie -> Aktualizacja |
+
+Zasady, z ktorych wynika ta kolejnosc:
+
+- **Najpierw sprawdzaj, potem zmieniaj.** Diagnostyka i raporty niczego nie zmieniaja, wiec
+  zawsze ida pierwsze.
+- **Migawka przed naprawa.** Naprawa, resety i sprzatanie zmieniaja system. Migawka pozwala to
+  cofnac.
+- **Sprzet przed oprogramowaniem.** Uszkodzona pamiec RAM albo dysk psuja pliki na nowo, wiec
+  przy niebieskich ekranach najpierw test RAM i SMART (diagnostyka), potem naprawa.
+- **Wirus przed naprawa.** Zlosliwe oprogramowanie moze ponownie zepsuc naprawione pliki.
+- **Na Windowsie siec i Windows Update przed DISM.** Naprawa obrazu systemu pobiera pliki z
+  Windows Update, wiec musi on dzialac.
+- **Restart po naprawie.** Jesli skrypt prosi o restart, zrob go przed nastepnym skryptem.
 
 ## Budowanie
 
@@ -147,8 +213,11 @@ Pliki w `badusb/` sa generowane ze zrodel w `src/`. Po zmianie zrodla:
    do `badusb/<system>/`, i README.md z opisem.
    - macOS / Linux, krotki skrypt: wzoruj sie na `linux-update` lub `mac-update`
      (wpisywanie zwyklym tekstem; bez znaku `!` i tabulatorow).
-   - macOS / Linux, dlugi skrypt: wzoruj sie na `mac-hwtest` lub `linux-hwtest`
-     (gzip + base64 + suma SHA-256).
+   - macOS / Linux, dlugi skrypt: w `build.sh` wywolaj `sh_payload` z
+     `src/badusb/<system>/sh-payload.sh` (gzip + base64 + suma SHA-256, patrz
+     `linux-repair/build.sh`). Skrypty macOS musza dzialac z `/bin/bash` 3.2.
+   - Brakujace programy: skrypt pyta (`[t/N]`) i dopiero wtedy instaluje je
+     menedzerem pakietow systemu (macOS: Homebrew).
    - Windows: w `build.sh` wywolaj `ps_payload` z `src/badusb/windows/ps-payload.sh`
      (patrz `win-update/build.sh`). Skrypt `.ps1` musi byc w samym ASCII.
 3. Dopisz skrypt do tabeli swojego systemu w sekcji **Skrypty** (typ: BadUSB, Sub-GHz,
