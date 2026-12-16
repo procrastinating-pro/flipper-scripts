@@ -182,8 +182,8 @@ na prawdziwym komputerze**.
 | Naprawa | dziala | do testu | do testu |
 | Skan antywirusowy | dziala | do testu | czesciowo (1) |
 | Reset sieci | do testu | do testu | czesciowo (2) |
-| Reset Windows Update / Reset aktualizacji / Naprawa repozytoriow | do testu | do testu | czesciowo (3) |
-| Raporty do pliku | do testu | do testu | czesciowo (4) |
+| Reset Windows Update / Reset aktualizacji / Naprawa repozytoriow | do testu | do testu | dziala |
+| Raporty do pliku | do testu | do testu | dziala |
 | Punkt przywracania / Migawka systemu | do testu | do testu | do testu |
 | Restart Eksploratora / Findera i Docka / pulpitu | do testu | do testu | do testu |
 | Naprawa Sklepu / App Store / centrum oprogramowania | do testu | do testu | do testu |
@@ -200,9 +200,6 @@ Uwagi (Linux, Ubuntu 24.04):
    zapisac ani odczytac, przerwany skan konczyl sie napisem "Gotowe". Do testu: pelny skan do
    konca, kwarantanna wybranych plikow, traktowanie obrazow kontenerow.
 2. Uruchomiony tylko test polaczenia (bez sudo); sam reset – do testu.
-3. Sprawdzenie warunkow (zegar, miejsce, DNS) dziala. Poprawiony falszywy alarm "trwa inna
-   instalacja". Dalsza czesc – do testu.
-4. Uruchomione bez sudo; czesc wymagajaca sudo – do testu.
 
 Jesli uruchomisz skrypt oznaczony "do testu", zglos wynik (dziala / blad z komunikatem) w
 zakladce Issues na GitHubie.
